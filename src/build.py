@@ -215,7 +215,7 @@ h2{font-size:32px;margin:0 0 26px;line-height:1.3}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;position:relative}
 .card h3{margin:0 0 8px;font-size:21px}.card p{margin:0;color:#3d5560}
-.tag{position:absolute;top:22px;inset-inline-end:22px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.tag{display:inline-block;margin-bottom:8px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:34px}
 .split img{border-radius:22px;aspect-ratio:640/560;object-fit:cover;width:100%}
 .mini{list-style:none;padding:0;margin:0 0 14px}.mini li{display:flex;gap:12px;align-items:center;margin:0 0 10px;font-weight:600}
