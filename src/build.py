@@ -1,0 +1,354 @@
+"""Builds the Naya Shipping website (owner approved plan v3 + copy v3, 2026-12-16): one long page per language plus
+Terms and Privacy. Plain HTML + CSS, no JavaScript, no cookies, no tracking. Output: ../site/
+Rules: no prices, no transit times, no customs promises, no route, no Syrian city, no "guaranteed/cheapest", no "!",
+no "our office/warehouse in China", buying for customers is said to be a paid service."""
+from __future__ import annotations
+
+import html
+import pathlib
+from urllib.parse import quote
+
+ROOT = pathlib.Path(__file__).resolve().parents[1] / "site"
+WA = "19295562034"
+WA_SHOW = "+1 929 556 2034"
+EMAIL = "info@nayashipping.com"
+FB, IG = "https://www.facebook.com/nayashipping", "https://www.instagram.com/nayashipping"
+UPDATED = {"ar": "16 ديسمبر 2026", "en": "16 December 2026"}
+ICON = (ROOT / "assets" / "icon.svg").read_text()
+e = html.escape
+
+
+def wa(text: str) -> str:
+    return f"https://wa.me/{WA}?text={quote(text)}"
+
+
+T = {
+ "ar": dict(
+  dir="rtl", lang="ar", other="/en/", other_label="English", home="/",
+  title="نايا للشحن | الشحن من الصين إلى سوريا",
+  desc="شحن جزئي بالمتر المكعب وحاويات كاملة من الصين إلى سوريا، والشراء من الصين. راسلنا على واتساب.",
+  menu=[("how", "كيف نعمل"), ("services", "خدماتنا"), ("included", "ماذا يشمل"), ("faq", "أسئلة"), ("contact", "تواصل")],
+  wa_btn="راسلنا على واتساب", wa_short="واتساب",
+  msg="مرحباً نايا، أريد عرض سعر لشحنة من الصين.",
+  msg_buy="مرحباً نايا، أريد أن تشتروا لي بضاعة من الصين.",
+  msg_list="مرحباً نايا، أرسلوا لي قائمة الأسعار من فضلكم.",
+  h1="بضاعتك من الصين إلى سوريا… بخطوات واضحة",
+  lead="كرتونة أو حاوية كاملة، بضاعتك أو نشتريها لك. أرسل لنا ما تريد على واتساب ونرسل لك عرض السعر.",
+  free="الحجز مجاني ولا دفع للحجز.",
+  how_t="كيف نعمل",
+  how=["أرسل لنا صورة أو رابط البضاعة، والكمية، واسم المورّد إن وُجد.", "نرسل لك عرض سعر يوضّح كل خطوة وكل تكلفة.",
+       "تُستلم بضاعتك في الصين، ونرسل لك صورها وقياساتها قبل التحميل.", "تُشحن إلى سوريا، ونرسل لك رابطاً لتتبّع شحنتك."],
+  nums="١٢٣٤",
+  svc_t="خدماتنا",
+  svc=[("الشحن الجزئي بالمتر المكعب", "لا تحتاج إلى ملء حاوية. تُشحن بضاعتك مع بضائع تجار آخرين وتدفع حسب حجمها.", ""),
+       ("حاوية كاملة", "حاوية 20 أو 40 قدماً لبضاعتك وحدك.", ""),
+       ("نشتري لك من الصين", "ليس لديك مورّد؟ نبحث لك عن الموردين ونقارن العروض، وأنت تختار، ثم نشتري البضاعة ونصوّرها ونشحنها. للخدمة أجور نخبرك بها قبل أن نبدأ. حتى لو كانت قطعة واحدة.", "خدمة مدفوعة"),
+       ("السيارات والآلات", "نشحن السيارات، ومنها الكهربائية الجديدة، وقطع السيارات والآلات. أرسل لنا الموديل والسنة وهل هي جديدة أم مستعملة.", "")],
+  buy_btn="اطلب الشراء على واتساب",
+  buy_steps=["أرسل صورة أو رابط والكمية", "نبحث ونقارن عروض الموردين", "أنت تختار العرض", "نشتري ونصوّر ونشحن"], buy_note="خدمة مدفوعة، نخبرك بأجورها قبل أن نبدأ.",
+  inc_t="ماذا يشمل سعر الشحن", yes_t="يشمل", no_t="لا يشمل",
+  yes=["الحجز مجاناً", "استلام البضاعة في الصين مع صور وقياسات", "التحميل والشحن إلى سوريا", "رابط تتبّع لكل شحنة"],
+  no=["الجمارك والتخليص في سوريا (نعطيك تقديراً مكتوباً)", "التوصيل داخل سوريا (يمكن ترتيبه عند الطلب)",
+      "نقل البضاعة من المورّد إلى مستودع الاستلام في الصين (نرتّبه عند الطلب بسعر منفصل)"],
+  note="أقل حساب 1 متر مكعب حتى لو كانت الشحنة أصغر · البضائع الثقيلة: كل 1000 كغ = 1 متر مكعب · الحساب حسب قياساتنا في المستودع.",
+  list_btn="اطلب قائمة الأسعار على واتساب",
+  trust_t="لماذا تطمئن معنا",
+  trust=["الحجز مجاني، ولا دفع للحجز", "صور وقياسات بضاعتك في الصين قبل التحميل", "عرض سعر مكتوب يوضّح كل تكلفة، وتقدير مكتوب للجمارك",
+         "رابط تتبّع لكل شحنة", "تواصل مباشر على واتساب في كل خطوة"],
+  ship_t="ماذا نشحن",
+  ship=[("نشحن", "الملابس والأقمشة، الأدوات المنزلية والمطبخ، الإكسسوارات والهدايا، الألعاب، قطع الغيار، الأثاث، أدوات البناء والكهرباء، مواد التغليف، والسيارات والآلات."),
+        ("اسألنا أولاً", "البطاريات والأجهزة التي فيها بطاريات، السوائل ومستحضرات التجميل، المغناطيس، المواد الغذائية، الأدوية، البضائع ذات العلامات التجارية."),
+        ("لا نشحن", "الأسلحة والذخائر، المخدرات، المتفجرات والمواد القابلة للاشتعال، البضائع المقلّدة، وأي بضاعة ممنوعة.")],
+  unsure="غير متأكد؟ أرسل لنا صورة البضاعة على واتساب.",
+  faq_t="أسئلة",
+  faq=[("كيف أبدأ؟", "أرسل لنا على واتساب صورة البضاعة أو رابطها والكمية، ونرسل لك عرض السعر."),
+       ("هل أدفع شيئاً للحجز؟", "لا، الحجز مجاني."),
+       ("كم أقل كمية؟", "نشحن من كرتونة واحدة، وأقل حساب 1 متر مكعب."),
+       ("ليس لدي مورّد، هل تشترون لي؟", "نعم، هذه خدمة مدفوعة: نبحث ونقارن وأنت تختار، ونخبرك بالأجور قبل أن نبدأ."),
+       ("ماذا عن الجمارك؟", "الجمارك ليست ضمن سعر الشحن. نعطيك تقديراً مكتوباً، ويوضّح عرض السعر كل خطوة."),
+       ("كم تستغرق الشحنة؟", "نخبرك بالمدة المتوقعة مع عرض السعر، لأنها تختلف حسب موعد الشحن."),
+       ("أين أرسل بضاعتي في الصين؟", "نخبرك بعنوان مستودع الاستلام عند الحجز."),
+       ("أين أستلم في سوريا؟", "نخبرك بالتفاصيل في عرض السعر، ويمكن ترتيب التوصيل عند الطلب."),
+       ("هل تشحنون البطاريات؟", "بعض أنواعها فقط. أرسل لنا التفاصيل لنتأكد قبل الحجز."),
+       ("كيف أتابع شحنتي؟", "نرسل لك رابط تتبّع لكل شحنة، ونبقى معك على واتساب.")],
+  contact_t="تواصل معنا", contact_lead="أسرع طريقة: واتساب.",
+  social=("فيسبوك", "إنستغرام"), terms="الشروط", privacy="الخصوصية", rights="نايا للشحن",
+  alt_shop="تاجر سعيد في محل مليء بالبضاعة", alt_buy="شخصان ينظران إلى هاتف ويختاران عرضاً",
+ ),
+ "en": dict(
+  dir="ltr", lang="en", other="/", other_label="عربي", home="/en/",
+  title="Naya Shipping | China to Syria",
+  desc="Part loads per cubic metre and full containers from China to Syria, and buying in China. Message us on WhatsApp.",
+  menu=[("how", "How it works"), ("services", "Services"), ("included", "What's included"), ("faq", "Questions"), ("contact", "Contact")],
+  wa_btn="Message us on WhatsApp", wa_short="WhatsApp",
+  msg="Hello Naya, I'd like a quote for a shipment from China.",
+  msg_buy="Hello Naya, I'd like you to buy goods for me in China.",
+  msg_list="Hello Naya, please send me the price list.",
+  h1="Your goods from China to Syria, in clear steps",
+  lead="One carton or a full container, your goods or bought by us. Send us what you need on WhatsApp and we send you a quote.",
+  free="Booking is free: no payment to book.",
+  how_t="How it works",
+  how=["Send us a photo or link of the goods, the quantity, and the supplier's name if you have one.", "We send you a quote that explains every step and every cost.",
+       "Your goods are received in China, and we send you photos and measurements before loading.", "They ship to Syria, and you get a link to track your shipment."],
+  nums="1234",
+  svc_t="Services",
+  svc=[("Part load per cubic metre", "No need to fill a container. Your goods travel with other traders' goods and you pay for their volume.", ""),
+       ("Full container", "A 20 or 40 ft container just for your goods.", ""),
+       ("We buy for you in China", "No supplier? We find suppliers and compare offers, you choose, then we buy, photograph and ship. The service has a fee we tell you before we start. Even one item.", "Paid service"),
+       ("Cars and machines", "We ship cars, including new electric cars, car parts and machines. Send us the model, the year, and whether it is new or used.", "")],
+  buy_btn="Ask us to buy on WhatsApp",
+  buy_steps=["Send a photo or link and the quantity", "We search and compare supplier offers", "You choose the offer", "We buy, photograph and ship"], buy_note="A paid service: we tell you the fee before we start.",
+  inc_t="What the shipping price includes", yes_t="Included", no_t="Not included",
+  yes=["Free booking", "Receiving in China, with photos and measurements", "Loading and shipping to Syria", "A tracking link for every shipment"],
+  no=["Syrian customs and clearance (written estimate provided)", "Delivery inside Syria (can be arranged)",
+      "Transport from your supplier to the receiving warehouse in China (arranged on request, priced separately)"],
+  note="Minimum charge 1 m³ even if the shipment is smaller · Heavy goods: 1,000 kg = 1 m³ · Billed on our warehouse measurements.",
+  list_btn="Ask for the price list on WhatsApp",
+  trust_t="Why you can trust us",
+  trust=["Free booking, no payment to book", "Photos and measurements in China before loading", "A written quote with every cost, and a written customs estimate",
+         "A tracking link for every shipment", "Direct contact on WhatsApp at every step"],
+  ship_t="What we ship",
+  ship=[("We ship", "Clothes and fabrics, home and kitchen goods, accessories and gifts, toys, spare parts, furniture, building and electrical goods, packaging, cars and machines."),
+        ("Ask us first", "Batteries and devices with batteries, liquids and cosmetics, magnets, food, medicines, branded goods."),
+        ("We don't ship", "Weapons and ammunition, drugs, explosives and flammable goods, counterfeit goods, or anything prohibited.")],
+  unsure="Not sure? Send us a photo on WhatsApp.",
+  faq_t="Questions",
+  faq=[("How do I start?", "Send us a photo or link of the goods and the quantity on WhatsApp, and we send you a quote."),
+       ("Do I pay anything to book?", "No, booking is free."),
+       ("What is the minimum?", "We ship from one carton, and the minimum charge is 1 m³."),
+       ("I have no supplier. Can you buy for me?", "Yes. It is a paid service: we search and compare, you choose, and we tell you the fee before we start."),
+       ("What about customs?", "Customs are not included in the shipping price. We give you a written estimate, and the quote explains every step."),
+       ("How long does it take?", "We tell you the expected time with the quote, because it depends on the shipping date."),
+       ("Where do I send my goods in China?", "We give you the address of the receiving warehouse when you book."),
+       ("Where do I collect in Syria?", "We give you the details in the quote, and delivery can be arranged."),
+       ("Do you ship batteries?", "Some types only. Send us the details so we can check before booking."),
+       ("How do I follow my shipment?", "You get a tracking link for every shipment, and we stay with you on WhatsApp.")],
+  contact_t="Contact us", contact_lead="The fastest way is WhatsApp.",
+  social=("Facebook", "Instagram"), terms="Terms", privacy="Privacy", rights="Naya Shipping",
+  alt_shop="A happy trader in a full shop", alt_buy="Two people choosing an offer on a phone",
+ ),
+}
+
+LEGAL = {
+ "ar": {
+  "terms": ("الشروط", [
+   ("من نحن", "«نايا للشحن» (Naya Shipping) اسم تجاري. للتواصل: " + EMAIL),
+   ("هذا الموقع", "يقدّم هذا الموقع معلومات عامة فقط، وليس عرضاً ملزماً أو عقداً. لا نقبل أي دفعة عبر هذا الموقع."),
+   ("عروض الأسعار", "طلب عرض السعر مجاني ودون أي التزام. يصبح العرض سارياً فقط عندما نؤكده لك كتابياً على واتساب أو بالبريد الإلكتروني، وللبضاعة الموصوفة فيه فقط. الشراء نيابةً عنك خدمة مدفوعة، وتُتفق أجورها كتابياً قبل أن نبدأ."),
+   ("بضاعتك", "عليك أن تصف بضاعتك بدقة، وأن تتأكد من أنه يجوز قانونياً تصديرها من الصين ودخولها إلى سوريا، وأن تقدّم الأوراق التي نطلبها. أقل حساب 1 متر مكعب، والبضائع الثقيلة: كل 1000 كغ = 1 متر مكعب، والحساب حسب قياساتنا."),
+   ("بضائع لا نقبلها", "البضائع المذكورة تحت «لا نشحن» في الصفحة الرئيسية، وأي بضاعة نرى أنها مخالفة للقانون."),
+   ("الشحنات", "تُؤكَّد كل شحنة كتابياً بشروطها الخاصة."),
+   ("التعديلات", "قد نحدّث هذه الشروط، ويظهر تاريخ آخر تحديث في أعلى الصفحة."),
+   ("التواصل", EMAIL + " أو واتساب.")]),
+  "privacy": ("الخصوصية", [
+   ("من نحن", "نايا للشحن. للتواصل بشأن بياناتك: " + EMAIL),
+   ("ما نجمعه", "ما ترسله لنا على واتساب أو فيسبوك أو إنستغرام أو بالبريد الإلكتروني: اسمك ورقم هاتفك وتفاصيل بضاعتك وصورها."),
+   ("هذا الموقع", "لا حسابات ولا نماذج ولا ملفات تعريف ارتباط (كوكيز) ولا أدوات تتبّع. الموقع مستضاف على GitHub Pages، وتسجّل GitHub عناوين IP للزوار لأغراض أمنية، ولا نتلقى نحن هذه السجلات."),
+   ("واتساب وفيسبوك وإنستغرام", "تديرها شركة Meta، وتتعامل مع رسائلك وفق سياسة الخصوصية الخاصة بها، بما في ذلك عندما تصل إلينا عبر إعلان."),
+   ("لماذا نستخدم بياناتك", "للرد عليك، وإعداد عروض الأسعار، وتنفيذ شحناتك."),
+   ("مع من نشاركها", "فقط مع الجهات اللازمة لنقل شحنتك، مثل شركات الشحن والنقل، وفقط عندما تشحن معنا. لا نبيع بياناتك أبداً."),
+   ("مدة الاحتفاظ", "نحتفظ ببياناتك فقط ما دمنا نحتاجها للرد عليك وتنفيذ شحناتك."),
+   ("حقوقك", "يمكنك أن تطلب منا الاطلاع على بياناتك أو تصحيحها أو حذفها عبر " + EMAIL),
+   ("التعديلات", "قد نحدّث هذه الصفحة، ويظهر تاريخ آخر تحديث في أعلاها.")]),
+  "updated": "آخر تحديث",
+ },
+ "en": {
+  "terms": ("Terms", [
+   ("Who we are", "\"Naya Shipping\" («نايا للشحن») is a trade name. Contact: " + EMAIL),
+   ("This website", "This website gives general information only. It is not a binding offer or a contract. We do not accept any payment through this website."),
+   ("Quotes", "Asking for a quote is free and without obligation. A quote applies only when we confirm it to you in writing, on WhatsApp or by email, and only for the goods it describes. Buying goods for you is a paid service, and its fee is agreed in writing before we start."),
+   ("Your goods", "You must describe your goods accurately, make sure they may legally leave China and enter Syria, and provide the documents we ask for. The minimum charge is 1 m³; heavy goods: 1,000 kg = 1 m³; billed on our measurements."),
+   ("Goods we refuse", "The goods listed under \"We don't ship\" on the home page, and any goods we believe are illegal."),
+   ("Shipments", "Each shipment is confirmed in writing, with its own terms."),
+   ("Changes", "We may update these terms. The date at the top shows the latest version."),
+   ("Contact", EMAIL + " or WhatsApp.")]),
+  "privacy": ("Privacy", [
+   ("Who we are", "Naya Shipping. For anything about your data: " + EMAIL),
+   ("What we collect", "Whatever you send us on WhatsApp, Facebook, Instagram or by email: your name, phone number, and details and photos of your goods."),
+   ("This website", "No accounts, no forms, no cookies and no tracking. The site is hosted on GitHub Pages. GitHub records visitors' IP addresses for security, and we don't receive those records."),
+   ("WhatsApp, Facebook and Instagram", "These are run by Meta, which handles your messages under its own privacy policy, including when you reach us through an ad."),
+   ("Why we use your data", "To reply to you, prepare quotes and handle your shipments."),
+   ("Who we share it with", "Only the companies needed to move your shipment, such as shipping and transport companies, and only when you ship with us. We never sell your data."),
+   ("How long we keep it", "Only as long as we need it to reply to you and handle your shipments."),
+   ("Your rights", "You can ask us to show, correct or delete your data: " + EMAIL),
+   ("Changes", "We may update this page. The date at the top shows the latest version.")]),
+  "updated": "Last updated",
+ },
+}
+
+CSS = """
+@font-face{font-family:NayaW;src:url(/assets/cairo-800.woff) format('woff');font-weight:800;unicode-range:U+0041-005A;font-display:swap}
+@font-face{font-family:NayaS;src:url(/assets/cairo-600.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:NayaA;src:url(/assets/cairo-700ar.woff) format('woff');font-weight:700;font-display:swap}
+:root{--teal:#0d6e78;--navy:#10313f;--gold:#e0a43a;--cream:#f6f1e7;--line:#e7dfd0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Sans",Tahoma,sans-serif;color:var(--navy);background:#fff;line-height:1.65;font-size:17px}
+a{color:var(--teal)}img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);direction:ltr}
+.brand svg{width:38px;height:38px}
+.wm{line-height:1}.wm b{display:block;font-family:NayaW,system-ui;font-weight:800;font-size:22px;letter-spacing:2.5px}
+.wm i{display:block;font-style:normal;font-family:NayaS,system-ui;font-weight:600;font-size:8.5px;letter-spacing:4.6px;color:var(--teal);margin-top:3px}
+.wm s{display:block;text-decoration:none;font-family:NayaA,system-ui;font-weight:700;font-size:12px;color:var(--gold);margin-top:2px;direction:rtl;text-align:center}
+nav.menu{display:flex;gap:18px;margin-inline-start:auto}nav.menu a{text-decoration:none;color:var(--navy);font-size:15px;font-weight:600}
+nav.menu a:hover{color:var(--teal)}
+.lang{font-size:14px;font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;border:0}
+.btn:hover{background:#0a5a62}.btn.gold{background:var(--gold);color:var(--navy)}.btn.gold:hover{background:#d4952a}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal);padding:10px 20px}
+.btn svg{width:20px;height:20px;flex:0 0 20px}
+.bar .btn{padding:9px 16px;font-size:15px}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#164556 60%,var(--teal) 130%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:44px;line-height:1.25;margin:0 0 16px;font-weight:800}
+.hero p.lead{font-size:19px;color:#d9ecee;margin:0 0 26px;max-width:560px}
+.hero .free{font-size:15px;color:#cfe3e4;margin-top:12px}
+.hero img{border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);aspect-ratio:640/750;object-fit:cover;width:100%}
+section{padding:64px 0}section.alt{background:var(--cream)}
+h2{font-size:32px;margin:0 0 26px;line-height:1.3}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.step .n{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:12px}
+.step p{margin:0;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;position:relative}
+.card h3{margin:0 0 8px;font-size:21px}.card p{margin:0;color:#3d5560}
+.tag{position:absolute;top:22px;inset-inline-end:22px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:34px}
+.split img{border-radius:22px;aspect-ratio:640/560;object-fit:cover;width:100%}
+.mini{list-style:none;padding:0;margin:0 0 14px}.mini li{display:flex;gap:12px;align-items:center;margin:0 0 10px;font-weight:600}
+.mini b{flex:0 0 32px;height:32px;border-radius:10px;background:var(--gold);display:grid;place-items:center;font-weight:800}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:#fff;border-radius:20px;padding:24px 26px;border:1px solid var(--line)}
+.box h3{margin:0 0 12px;font-size:20px}.box ul{list-style:none;margin:0;padding:0}.box li{display:flex;gap:10px;margin:0 0 10px}
+.ok{color:var(--teal);font-weight:800}.no{color:#b3261e;font-weight:800}
+.note{margin:18px 0 22px;background:#fff;border-inline-start:5px solid var(--gold);padding:14px 18px;border-radius:12px;font-size:16px}
+.trust{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;list-style:none;padding:0;margin:0}
+.trust li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;font-weight:600;font-size:15.5px}
+.trust li::before{content:"✓";display:block;color:var(--teal);font-size:22px;font-weight:800;margin-bottom:6px}
+.ship{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ship .box h3{font-size:18px}.ship .box p{margin:0;color:#3d5560;font-size:16px}
+.unsure{margin-top:18px;font-weight:600}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 10px;padding:0 20px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:inline-end;color:var(--teal);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:#3d5560}
+.contact{text-align:center}.contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.contact .phone{font-size:22px;font-weight:800;margin-top:16px;direction:ltr}
+footer{background:var(--navy);color:#cfe3e4;padding:26px 0 90px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}footer a{color:#fff}
+.wa-bar{display:none}
+.legal{max-width:760px;margin:0 auto;padding:48px 20px}.legal h1{font-size:34px;margin:0 0 4px}.legal .upd{color:#6b7c82;margin:0 0 26px}
+.legal h2{font-size:20px;margin:24px 0 6px}.legal p{margin:0;color:#3d5560}
+@media(max-width:900px){nav.menu{display:none}.hero .wrap,.split{grid-template-columns:1fr}.hero h1{font-size:32px}.steps{grid-template-columns:1fr 1fr}
+ .trust{grid-template-columns:1fr 1fr}.ship,.inc,.cards{grid-template-columns:1fr}h2{font-size:26px}.hero img{max-width:420px;max-height:300px;aspect-ratio:auto;object-position:50% 25%}
+ .bar .btn{display:none}.wa-bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--navy)}
+ .wa-bar .btn{flex:1;justify-content:center;background:#25d366;color:#08331a}}
+@media(max-width:480px){body{font-size:16px}.steps{grid-template-columns:1fr}section{padding:46px 0}.hero .wrap{padding-top:34px}}
+"""
+
+WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2'
+           'a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-2-1.2 7.4 7.4 0 01-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c.6.3 1.1.4 1.5.5a3.6 3.6 0 001.7.1 2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>')
+
+
+def brand(t):
+    return (f'<a class="brand" href="{t["home"]}" aria-label="Naya Shipping">{ICON}<span class="wm"><b>NAYA</b><i>SHIPPING</i>'
+            f'<s>نايا للشحن</s></span></a>')
+
+
+def head(t, title, desc, path):
+    alt = "https://nayashipping.com" + (t["other"] if path in ("/", "/en/") else ("/en" + path if t["lang"] == "ar" else path.replace("/en", "", 1)))
+    me = "https://nayashipping.com" + path
+    return f"""<!doctype html><html lang="{t['lang']}" dir="{t['dir']}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title>
+<meta name="description" content="{e(desc)}"><link rel="canonical" href="{me}">
+<link rel="alternate" hreflang="{t['lang']}" href="{me}"><link rel="alternate" hreflang="{'en' if t['lang'] == 'ar' else 'ar'}" href="{alt}">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#10313f">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{me}"><meta property="og:image" content="https://nayashipping.com/assets/og-{t['lang']}.jpg">
+<meta property="og:locale" content="{'ar_AR' if t['lang'] == 'ar' else 'en_US'}"><meta name="twitter:card" content="summary_large_image">
+<style>{CSS}</style></head><body>"""
+
+
+def header(t, anchors=True):
+    menu = "".join(f'<a href="{t["home"] if not anchors else ""}#{k}">{e(v)}</a>' for k, v in t["menu"])
+    return (f'<header><div class="wrap bar">{brand(t)}<nav class="menu" aria-label="Sections">{menu}</nav>'
+            f'<a class="lang" href="{t["other"]}" hreflang="{"en" if t["lang"] == "ar" else "ar"}">{t["other_label"]}</a>'
+            f'<a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_short"])}</a></div></header>')
+
+
+def footer(t):
+    p = "" if t["lang"] == "ar" else "/en"
+    return (f'<footer><div class="wrap"><span>© 2026 {e(t["rights"])}</span><span><a href="{p}/terms/">{e(t["terms"])}</a> · '
+            f'<a href="{p}/privacy/">{e(t["privacy"])}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></span></div></footer>'
+            f'<div class="wa-bar"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></div></body></html>')
+
+
+def home(lang):
+    t = T[lang]
+    steps = "".join(f'<li class="step"><div class="n">{t["nums"][i]}</div><p>{e(s)}</p></li>' for i, s in enumerate(t["how"]))
+    cards = "".join(f'<div class="card">{f"<span class=tag>{e(tag)}</span>" if tag else ""}<h3>{e(h)}</h3><p>{e(p)}</p></div>'
+                    for h, p, tag in t["svc"])
+    yes = "".join(f'<li><span class="ok">✓</span><span>{e(x)}</span></li>' for x in t["yes"])
+    no = "".join(f'<li><span class="no">✕</span><span>{e(x)}</span></li>' for x in t["no"])
+    trust = "".join(f"<li>{e(x)}</li>" for x in t["trust"])
+    ship = "".join(f'<div class="box"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["ship"])
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
+    path = t["home"]
+    return (head(t, t["title"], t["desc"], path) + header(t) + f"""<main>
+<div class="hero"><div class="wrap"><div><h1>{e(t['h1'])}</h1><p class="lead">{e(t['lead'])}</p>
+<a class="btn gold" href="{wa(t['msg'])}">{WA_ICON}{e(t['wa_btn'])}</a><p class="free">{e(t['free'])}</p></div>
+<img src="/assets/shop-full.webp" width="640" height="750" alt="{e(t['alt_shop'])}" fetchpriority="high"></div></div>
+<section id="how"><div class="wrap"><h2>{e(t['how_t'])}</h2><ol class="steps" style="list-style:none;padding:0;margin:0">{steps}</ol></div></section>
+<section id="services" class="alt"><div class="wrap"><h2>{e(t['svc_t'])}</h2><div class="cards">{cards}</div>
+<div class="split"><img src="/assets/together.webp" width="640" height="750" alt="{e(t['alt_buy'])}" loading="lazy">
+<div><h3 style="font-size:24px;margin:0 0 14px">{e(t['svc'][2][0])}</h3><ol class="mini">{"".join(f"<li><b>{t['nums'][i]}</b>{e(x)}</li>" for i, x in enumerate(t['buy_steps']))}</ol><p style="margin:0 0 18px;color:#3d5560;font-size:15px">{e(t['buy_note'])}</p>
+<a class="btn" href="{wa(t['msg_buy'])}">{WA_ICON}{e(t['buy_btn'])}</a></div></div></div></section>
+<section id="included"><div class="wrap"><h2>{e(t['inc_t'])}</h2><div class="inc"><div class="box" style="background:var(--cream)"><h3>{e(t['yes_t'])}</h3><ul>{yes}</ul></div>
+<div class="box" style="background:var(--cream)"><h3>{e(t['no_t'])}</h3><ul>{no}</ul></div></div><p class="note">{e(t['note'])}</p>
+<a class="btn ghost" href="{wa(t['msg_list'])}">{WA_ICON}{e(t['list_btn'])}</a></div></section>
+<section class="alt"><div class="wrap"><h2>{e(t['trust_t'])}</h2><ul class="trust">{trust}</ul></div></section>
+<section><div class="wrap"><h2>{e(t['ship_t'])}</h2><div class="ship">{ship}</div><p class="unsure">{e(t['unsure'])}</p></div></section>
+<section id="faq" class="alt"><div class="wrap" style="max-width:820px"><h2>{e(t['faq_t'])}</h2>{faq}</div></section>
+<section id="contact" class="contact"><div class="wrap"><h2>{e(t['contact_t'])}</h2><p>{e(t['contact_lead'])}</p>
+<div class="row"><a class="btn gold" href="{wa(t['msg'])}">{WA_ICON}{e(t['wa_btn'])}</a></div><div class="phone">{WA_SHOW}</div>
+<p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{FB}" rel="noopener">{e(t['social'][0])}</a> · <a href="{IG}" rel="noopener">{e(t['social'][1])}</a></p></div></section>
+</main>""" + footer(t))
+
+
+def legal(lang, kind):
+    t, L = T[lang], LEGAL[lang]
+    title, parts = L[kind]
+    path = ("/" if lang == "ar" else "/en/") + kind + "/"
+    body = "".join(f"<h2>{i + 1}. {e(h)}</h2><p>{e(p)}</p>" for i, (h, p) in enumerate(parts))
+    return (head(t, f"{title} · {t['rights']}", t["desc"], path) + header(t, anchors=False) +
+            f'<main class="legal"><h1>{e(title)}</h1><p class="upd">{L["updated"]}: {UPDATED[lang]}</p>{body}'
+            f'<p style="margin-top:30px"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></p></main>' + footer(t))
+
+
+def write(rel, text):
+    p = ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+    return p
+
+
+if __name__ == "__main__":
+    write("index.html", home("ar"))
+    write("en/index.html", home("en"))
+    for lang, pre in (("ar", ""), ("en", "en/")):
+        for kind in ("terms", "privacy"):
+            write(f"{pre}{kind}/index.html", legal(lang, kind))
+    t = T["ar"]
+    write("404.html", head(t, "نايا للشحن", t["desc"], "/404.html") + header(t, anchors=False) +
+          f'<main class="legal" style="text-align:center"><h1>الصفحة غير موجودة · Page not found</h1><p style="margin:18px 0"><a href="/">نايا للشحن</a> · <a href="/en/">Naya Shipping</a></p>'
+          f'<a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></main>' + footer(t))
+    urls = ["/", "/en/", "/terms/", "/privacy/", "/en/terms/", "/en/privacy/"]
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+          "".join(f"<url><loc>https://nayashipping.com{u}</loc></url>" for u in urls) + "</urlset>")
+    write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://nayashipping.com/sitemap.xml\n")
+    write("CNAME", "nayashipping.com\n")
+    write(".nojekyll", "")
+    print("built", sum(1 for _ in ROOT.rglob("*.html")), "pages")
