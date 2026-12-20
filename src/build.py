@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 import os
 ROOT = pathlib.Path(os.environ.get("NAYA_SITE_DIR") or pathlib.Path(__file__).resolve().parents[1] / "site")
-ARTICLES_ON = os.environ.get("NAYA_ARTICLES") == "1"      # drafts stay off the live site until the owner approves
+ARTICLES_ON = os.environ.get("NAYA_ARTICLES", "1") == "1"   # articles approved by the owner 2026-12-20; NAYA_ARTICLES=0 hides them
 WA = "19295562034"
 WA_SHOW = "+1 929 556 2034"
 EMAIL = "info@nayashipping.com"
