@@ -307,6 +307,7 @@ def footer(t):
 
 
 SITE = "https://nayashipping.com"
+INDEXNOW_KEY = "7de6b2951b9ebee35dbe977d75ad6ab3"   # public by design: Bing/IndexNow checks /<key>.txt
 
 
 def schema(lang):
@@ -431,6 +432,7 @@ if __name__ == "__main__":
             "Google-Extended", "Applebot", "Applebot-Extended")
     write("robots.txt", "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
           f"Sitemap: {SITE}/sitemap.xml\n")
+    write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     write("llms.txt", "\ufeff" + llms())     # UTF-8 mark: the server sends text/plain without a charset
     write("CNAME", "nayashipping.com\n")
     write(".nojekyll", "")
