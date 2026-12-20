@@ -423,6 +423,7 @@ def blocks(body):
 
 def article_page(lang, a):
     from articles import ARTICLES
+    ARTICLES = [a for a in ARTICLES if not a.get('draft') or os.environ.get('NAYA_DRAFTS') == '1']
     t, A = T[lang], a[lang]
     pre = "" if lang == "ar" else "/en"
     path = f"{pre}/articles/{a['slug']}/"
@@ -440,6 +441,7 @@ def article_page(lang, a):
 
 def articles_index(lang):
     from articles import ARTICLES
+    ARTICLES = [a for a in ARTICLES if not a.get('draft') or os.environ.get('NAYA_DRAFTS') == '1']
     t = T[lang]
     pre = "" if lang == "ar" else "/en"
     items = "".join(f'<li><a href="{pre}/articles/{a["slug"]}/"><b>{e(a[lang]["title"])}</b><span>{e(a[lang]["desc"])}</span></a></li>'
@@ -467,6 +469,7 @@ if __name__ == "__main__":
     ARTICLES = []
     if ARTICLES_ON:
         from articles import ARTICLES
+    ARTICLES = [a for a in ARTICLES if not a.get('draft') or os.environ.get('NAYA_DRAFTS') == '1']
     for pre in ("", "en/"):
         shutil.rmtree(ROOT / pre / "articles", ignore_errors=True)
     for lang, pre in (("ar", ""), ("en", "en/")):
