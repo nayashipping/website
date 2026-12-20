@@ -7,9 +7,12 @@ from __future__ import annotations
 import html
 import json
 import pathlib
+import sys
 from urllib.parse import quote
 
-ROOT = pathlib.Path(__file__).resolve().parents[1] / "site"
+import os
+ROOT = pathlib.Path(os.environ.get("NAYA_SITE_DIR") or pathlib.Path(__file__).resolve().parents[1] / "site")
+ARTICLES_ON = os.environ.get("NAYA_ARTICLES") == "1"      # drafts stay off the live site until the owner approves
 WA = "19295562034"
 WA_SHOW = "+1 929 556 2034"
 EMAIL = "info@nayashipping.com"
@@ -81,6 +84,7 @@ T = {
        ("كيف أتابع شحنتي؟", "نرسل لك رابط تتبّع لكل شحنة، ونبقى معك على واتساب.")],
   contact_t="تواصل معنا", contact_lead="أسرع طريقة: واتساب.",
   social=("فيسبوك", "إنستغرام"), terms="الشروط", privacy="الخصوصية", rights="نايا للشحن",
+  articles="مقالات", articles_lead="دليل عملي للتجار الذين يستوردون من الصين.", more_t="مقالات أخرى", published="نُشر",
   alt_shop="تاجر سعيد في محل مليء بالبضاعة", alt_buy="شخصان ينظران إلى هاتف ويختاران عرضاً",
  ),
  "en": dict(
@@ -140,6 +144,7 @@ T = {
        ("How do I follow my shipment?", "You get a tracking link for every shipment, and we stay with you on WhatsApp.")],
   contact_t="Contact us", contact_lead="The fastest way is WhatsApp.",
   social=("Facebook", "Instagram"), terms="Terms", privacy="Privacy", rights="Naya Shipping",
+  articles="Articles", articles_lead="Practical guides for traders who import from China.", more_t="More articles", published="Published",
   alt_shop="A happy trader in a full shop", alt_buy="Two people choosing an offer on a phone",
  ),
 }
@@ -235,7 +240,7 @@ h2{font-size:32px;margin:0 0 26px;line-height:1.3}
 .split img{border-radius:22px;aspect-ratio:640/560;object-fit:cover;width:100%}
 .mini{list-style:none;padding:0;margin:0 0 14px}.mini li{display:flex;gap:12px;align-items:center;margin:0 0 10px;font-weight:600}
 .mini b{flex:0 0 32px;height:32px;border-radius:10px;background:var(--gold);display:grid;place-items:center;font-weight:800}
-.inc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:18px}.inc.one{grid-template-columns:1fr;max-width:640px}
 .box{background:#fff;border-radius:20px;padding:24px 26px;border:1px solid var(--line)}
 .box h3{margin:0 0 12px;font-size:20px}.box ul{list-style:none;margin:0;padding:0}.box li{display:flex;gap:10px;margin:0 0 10px}
 .ok{color:var(--teal);font-weight:800}.no{color:#b3261e;font-weight:800}
@@ -257,6 +262,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .wa-bar{display:none}
 .legal{max-width:760px;margin:0 auto;padding:48px 20px}.legal h1{font-size:34px;margin:0 0 4px}.legal .upd{color:#6b7c82;margin:0 0 26px}
 .legal h2{font-size:20px;margin:24px 0 6px}.legal p{margin:0;color:#3d5560}
+.art p{margin:0 0 14px;font-size:18px;line-height:1.8}.art ul,.art ol{margin:0 0 16px;padding-inline-start:22px;color:#3d5560;font-size:18px;line-height:1.8}
+.art li{margin:4px 0}.art h2{font-size:23px;margin:28px 0 10px}.arts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.arts a{display:block;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.arts a:hover{border-color:var(--teal)}.arts b{display:block;font-size:19px;margin-bottom:4px}.arts span{color:#3d5560;font-size:15px}
+.more{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}.more h3{margin:0 0 8px;font-size:17px}.more a{display:block;margin:6px 0}
 @media(max-width:900px){nav.menu{display:none}.hero .wrap,.split{grid-template-columns:1fr}.hero h1{font-size:32px}.steps{grid-template-columns:1fr 1fr}
  .trust{grid-template-columns:1fr 1fr}.ship,.inc,.cards{grid-template-columns:1fr}h2{font-size:26px}.hero img{max-width:420px;max-height:300px;aspect-ratio:auto;object-position:50% 25%}
  .bar .btn{display:none}.wa-bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--navy)}
@@ -301,8 +311,9 @@ def header(t, anchors=True):
 
 def footer(t):
     p = "" if t["lang"] == "ar" else "/en"
+    art = f'<a href="{p}/articles/">{e(t["articles"])}</a> · ' if ARTICLES_ON else ""
     return (f'<footer><div class="wrap"><span>© 2026 {e(t["rights"])}</span><span><a href="{p}/terms/">{e(t["terms"])}</a> · '
-            f'<a href="{p}/privacy/">{e(t["privacy"])}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></span></div></footer>'
+            f'<a href="{p}/privacy/">{e(t["privacy"])}</a> · {art}<a href="mailto:{EMAIL}">{EMAIL}</a></span></div></footer>'
             f'<div class="wa-bar"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></div></body></html>')
 
 
@@ -343,7 +354,6 @@ def home(lang):
     cards = "".join(f'<div class="card">{f"<span class=tag>{e(tag)}</span>" if tag else ""}<h3>{e(h)}</h3><p>{e(p)}</p></div>'
                     for h, p, tag in t["svc"])
     yes = "".join(f'<li><span class="ok">✓</span><span>{e(x)}</span></li>' for x in t["yes"])
-    no = "".join(f'<li><span class="no">✕</span><span>{e(x)}</span></li>' for x in t["no"])
     trust = "".join(f"<li>{e(x)}</li>" for x in t["trust"])
     ship = "".join(f'<div class="box"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["ship"])
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
@@ -357,8 +367,7 @@ def home(lang):
 <div class="split"><img src="/assets/together.webp" width="640" height="750" alt="{e(t['alt_buy'])}" loading="lazy">
 <div><h3 style="font-size:24px;margin:0 0 14px">{e(t['svc'][2][0])}</h3><ol class="mini">{"".join(f"<li><b>{t['nums'][i]}</b>{e(x)}</li>" for i, x in enumerate(t['buy_steps']))}</ol><p style="margin:0 0 18px;color:#3d5560;font-size:15px">{e(t['buy_note'])}</p>
 <a class="btn" href="{wa(t['msg_buy'])}">{WA_ICON}{e(t['buy_btn'])}</a></div></div></div></section>
-<section id="included"><div class="wrap"><h2>{e(t['inc_t'])}</h2><div class="inc"><div class="box" style="background:var(--cream)"><h3>{e(t['yes_t'])}</h3><ul>{yes}</ul></div>
-<div class="box" style="background:var(--cream)"><h3>{e(t['no_t'])}</h3><ul>{no}</ul></div></div><p class="note">{e(t['note'])}</p>
+<section id="included"><div class="wrap"><h2>{e(t['inc_t'])}</h2><div class="inc one"><div class="box" style="background:var(--cream)"><h3>{e(t['yes_t'])}</h3><ul>{yes}</ul></div></div><p class="note">{e(t['note'])}</p>
 <a class="btn ghost" href="{wa(t['msg_list'])}">{WA_ICON}{e(t['list_btn'])}</a></div></section>
 <section class="alt"><div class="wrap"><h2>{e(t['trust_t'])}</h2><ul class="trust">{trust}</ul></div></section>
 <section><div class="wrap"><h2>{e(t['ship_t'])}</h2><div class="ship">{ship}</div><p class="unsure">{e(t['unsure'])}</p></div></section>
@@ -392,12 +401,50 @@ def llms():
         out.append(f"## {t['svc_t']}\n" + "".join(f"- {h}: {d}\n" for h, d, _ in t["svc"]))
         out.append(f"## {t['how_t']}\n" + "".join(f"{i + 1}. {x}\n" for i, x in enumerate(t["how"])))
         out.append(f"## {t['inc_t']}\n" + "".join(f"- {t['yes_t']}: {x}\n" for x in t["yes"]) +
-                   "".join(f"- {t['no_t']}: {x}\n" for x in t["no"]) + f"- {t['note']}\n")
+                   f"- {t['note']}\n")
         out.append(f"## {t['ship_t']}\n" + "".join(f"- {h}: {d}\n" for h, d in t["ship"]))
         out.append(f"## {t['faq_t']}\n" + "".join(f"- {q} {a}\n" for q, a in t["faq"]))
         out.append(f"## {t['contact_t']}\n- WhatsApp: https://wa.me/{WA} ({WA_SHOW})\n- Email: {EMAIL}\n- Facebook: {FB}\n"
                    f"- Instagram: {IG}\n- {SITE}{t['home']}\n")
     return "\n".join(out)
+
+
+def blocks(body):
+    out = []
+    for kind, x in body:
+        if kind in ("ul", "ol"):
+            out.append(f"<{kind}>" + "".join(f"<li>{e(i)}</li>" for i in x) + f"</{kind}>")
+        else:
+            out.append(f"<{kind}>{e(x)}</{kind}>")
+    return "".join(out)
+
+
+def article_page(lang, a):
+    from articles import ARTICLES
+    t, A = T[lang], a[lang]
+    pre = "" if lang == "ar" else "/en"
+    path = f"{pre}/articles/{a['slug']}/"
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["title"], "description": A["desc"],
+          "inLanguage": lang, "datePublished": a["date"], "dateModified": a["date"], "mainEntityOfPage": SITE + path,
+          "image": SITE + f"/assets/og-{lang}.jpg", "author": {"@type": "Organization", "name": "Naya Shipping", "url": SITE + "/"},
+          "publisher": {"@type": "Organization", "name": "Naya Shipping", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-512.png"}}}
+    more = "".join(f'<a href="{pre}/articles/{b["slug"]}/">{e(b[lang]["title"])}</a>' for b in ARTICLES if b is not a)
+    return (head(t, f"{A['title']} | {t['rights']}", A["desc"], path, ld=ld) + header(t, anchors=False) +
+            f'<main class="legal art"><p class="upd"><a href="{pre}/articles/">{e(t["articles"])}</a></p><h1>{e(A["title"])}</h1>'
+            f'<p class="upd">{e(t["published"])}: {a["date"]}</p>{blocks(A["body"])}'
+            f'<p style="margin-top:22px"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></p>'
+            f'<div class="more"><h3>{e(t["more_t"])}</h3>{more}</div></main>' + footer(t))
+
+
+def articles_index(lang):
+    from articles import ARTICLES
+    t = T[lang]
+    pre = "" if lang == "ar" else "/en"
+    items = "".join(f'<li><a href="{pre}/articles/{a["slug"]}/"><b>{e(a[lang]["title"])}</b><span>{e(a[lang]["desc"])}</span></a></li>'
+                    for a in ARTICLES)
+    return (head(t, f"{t['articles']} | {t['rights']}", t["articles_lead"], f"{pre}/articles/") + header(t, anchors=False) +
+            f'<main class="legal art"><h1>{e(t["articles"])}</h1><p class="upd">{e(t["articles_lead"])}</p><ul class="arts">{items}</ul>'
+            f'<p style="margin-top:26px"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></p></main>' + footer(t))
 
 
 def write(rel, text):
@@ -413,12 +460,26 @@ if __name__ == "__main__":
     for lang, pre in (("ar", ""), ("en", "en/")):
         for kind in ("terms", "privacy"):
             write(f"{pre}{kind}/index.html", legal(lang, kind))
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    import shutil
+    ARTICLES = []
+    if ARTICLES_ON:
+        from articles import ARTICLES
+    for pre in ("", "en/"):
+        shutil.rmtree(ROOT / pre / "articles", ignore_errors=True)
+    for lang, pre in (("ar", ""), ("en", "en/")):
+        if ARTICLES:
+            write(f"{pre}articles/index.html", articles_index(lang))
+        for a in ARTICLES:
+            write(f"{pre}articles/{a['slug']}/index.html", article_page(lang, a))
     t = T["ar"]
     write("404.html", head(t, "نايا للشحن", t["desc"], "/404.html", noindex=True) + header(t, anchors=False) +
           f'<main class="legal" style="text-align:center"><h1>الصفحة غير موجودة · Page not found</h1><p style="margin:18px 0"><a href="/">نايا للشحن</a> · <a href="/en/">Naya Shipping</a></p>'
           f'<a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></main>' + footer(t))
-    urls = ["/", "/en/", "/terms/", "/privacy/", "/en/terms/", "/en/privacy/"]
-    pair = {"/": "/en/", "/terms/": "/en/terms/", "/privacy/": "/en/privacy/"}
+    urls = ["/", "/en/", "/terms/", "/privacy/", "/en/terms/", "/en/privacy/"] + (["/articles/", "/en/articles/"] if ARTICLES else [])
+    for a in ARTICLES:
+        urls += [f"/articles/{a['slug']}/", f"/en/articles/{a['slug']}/"]
+    pair = {u: ("/en/" if u == "/" else "/en" + u) for u in urls if not u.startswith("/en/")}
     pair.update({v: k for k, v in list(pair.items())})
 
     def alts(u):
