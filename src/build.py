@@ -263,7 +263,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .legal{max-width:760px;margin:0 auto;padding:48px 20px}.legal h1{font-size:34px;margin:0 0 4px}.legal .upd{color:#6b7c82;margin:0 0 26px}
 .legal h2{font-size:20px;margin:24px 0 6px}.legal p{margin:0;color:#3d5560}
 .art p{margin:0 0 14px;font-size:18px;line-height:1.8}.art ul,.art ol{margin:0 0 16px;padding-inline-start:22px;color:#3d5560;font-size:18px;line-height:1.8}
-.art li{margin:4px 0}.art h2{font-size:23px;margin:28px 0 10px}.arts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.art li{margin:4px 0}.art ol.num{list-style:none;padding:0}.art ol.num b{color:var(--teal)}.art h2{font-size:23px;margin:28px 0 10px}.arts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
 .arts a{display:block;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .arts a:hover{border-color:var(--teal)}.arts b{display:block;font-size:19px;margin-bottom:4px}.arts span{color:#3d5560;font-size:15px}
 .more{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}.more h3{margin:0 0 8px;font-size:17px}.more a{display:block;margin:6px 0}
@@ -412,8 +412,10 @@ def llms():
 def blocks(body):
     out = []
     for kind, x in body:
-        if kind in ("ul", "ol"):
-            out.append(f"<{kind}>" + "".join(f"<li>{e(i)}</li>" for i in x) + f"</{kind}>")
+        if kind == "ol":     # numbers written into the line: list markers sit on the wrong side in Arabic
+            out.append('<ol class="num">' + "".join(f"<li><b>{n + 1}.</b> {e(i)}</li>" for n, i in enumerate(x)) + "</ol>")
+        elif kind == "ul":
+            out.append("<ul>" + "".join(f"<li>{e(i)}</li>" for i in x) + "</ul>")
         else:
             out.append(f"<{kind}>{e(x)}</{kind}>")
     return "".join(out)
