@@ -417,7 +417,7 @@ if __name__ == "__main__":
             "Google-Extended", "Applebot", "Applebot-Extended")
     write("robots.txt", "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
           f"Sitemap: {SITE}/sitemap.xml\n")
-    write("llms.txt", llms())
+    write("llms.txt", "\ufeff" + llms())     # UTF-8 mark: the server sends text/plain without a charset
     write("CNAME", "nayashipping.com\n")
     write(".nojekyll", "")
     print("built", sum(1 for _ in ROOT.rglob("*.html")), "pages")
