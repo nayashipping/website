@@ -5,6 +5,7 @@ no "our office/warehouse in China", buying for customers is said to be a paid se
 from __future__ import annotations
 
 import html
+import json
 import pathlib
 from urllib.parse import quote
 
@@ -77,7 +78,7 @@ T = {
  ),
  "en": dict(
   dir="ltr", lang="en", other="/", other_label="عربي", home="/en/",
-  title="Naya Shipping | China to Syria",
+  title="Naya Shipping | Shipping from China to Syria",
   desc="Part loads per cubic metre and full containers from China to Syria, and buying in China. Message us on WhatsApp.",
   menu=[("how", "How it works"), ("services", "Services"), ("included", "What's included"), ("faq", "Questions"), ("contact", "Contact")],
   wa_btn="Message us on WhatsApp", wa_short="WhatsApp",
@@ -258,17 +259,22 @@ def brand(t):
             f'<s>نايا للشحن</s></span></a>')
 
 
-def head(t, title, desc, path):
+def head(t, title, desc, path, ld=None, noindex=False):
     alt = "https://nayashipping.com" + (t["other"] if path in ("/", "/en/") else ("/en" + path if t["lang"] == "ar" else path.replace("/en", "", 1)))
     me = "https://nayashipping.com" + path
+    ldj = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+           + "</script>") if ld else ""
     return f"""<!doctype html><html lang="{t['lang']}" dir="{t['dir']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{me}">
 <link rel="alternate" hreflang="{t['lang']}" href="{me}"><link rel="alternate" hreflang="{'en' if t['lang'] == 'ar' else 'ar'}" href="{alt}">
+<link rel="alternate" hreflang="x-default" href="{me if t['lang'] == 'ar' else alt}">{'<meta name="robots" content="noindex">' if noindex else ''}
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#10313f">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{me}"><meta property="og:image" content="https://nayashipping.com/assets/og-{t['lang']}.jpg">
-<meta property="og:locale" content="{'ar_AR' if t['lang'] == 'ar' else 'en_US'}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="{'ar_AR' if t['lang'] == 'ar' else 'en_US'}"><meta property="og:locale:alternate" content="{'en_US' if t['lang'] == 'ar' else 'ar_AR'}">
+<meta property="og:site_name" content="{e(t['rights'])}"><meta name="twitter:card" content="summary_large_image">
+{ldj}
 <style>{CSS}</style></head><body>"""
 
 
@@ -286,6 +292,36 @@ def footer(t):
             f'<div class="wa-bar"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></div></body></html>')
 
 
+SITE = "https://nayashipping.com"
+
+
+def schema(lang):
+    """Structured data (SEO/AEO/GEO, 2026-12-20): only what the page already says. No price, time, city, address or
+    company number (no company registered yet)."""
+    t = T[lang]
+    url = SITE + t["home"]
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Naya Shipping", "alternateName": "نايا للشحن",
+           "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "image": SITE + f"/assets/og-{lang}.jpg",
+           "email": EMAIL, "sameAs": [FB, IG],
+           "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+1-929-556-2034",
+                            "url": f"https://wa.me/{WA}", "email": EMAIL, "availableLanguage": ["ar", "en"]}}
+    site = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Naya Shipping",
+            "alternateName": "نايا للشحن", "inLanguage": ["ar", "en"], "publisher": {"@id": SITE + "/#org"}}
+    page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": t["title"], "description": t["desc"],
+            "inLanguage": lang, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#org"},
+            "primaryImageOfPage": SITE + "/assets/shop-full.webp"}
+    syria = {"@type": "Country", "name": "Syria" if lang == "en" else "سوريا"}
+    services = [{"@type": "Service", "@id": url + f"#service-{i + 1}", "name": h, "description": d, "provider": {"@id": SITE + "/#org"},
+                 "areaServed": syria, "availableChannel": {"@type": "ServiceChannel", "serviceUrl": f"https://wa.me/{WA}"},
+                 "serviceType": ("Freight shipping", "Freight shipping", "Sourcing", "Vehicle and machinery shipping")[i]}
+                for i, (h, d, _) in enumerate(t["svc"])]
+    faq = {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang,
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
+    howto = {"@type": "HowTo", "@id": url + "#how", "name": t["how_t"], "inLanguage": lang,
+             "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(t["how"])]}
+    return {"@context": "https://schema.org", "@graph": [org, site, page, *services, faq, howto]}
+
+
 def home(lang):
     t = T[lang]
     steps = "".join(f'<li class="step"><div class="n">{t["nums"][i]}</div><p>{e(s)}</p></li>' for i, s in enumerate(t["how"]))
@@ -297,7 +333,7 @@ def home(lang):
     ship = "".join(f'<div class="box"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["ship"])
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
     path = t["home"]
-    return (head(t, t["title"], t["desc"], path) + header(t) + f"""<main>
+    return (head(t, t["title"], t["desc"], path, ld=schema(lang)) + header(t) + f"""<main>
 <div class="hero"><div class="wrap"><div><h1>{e(t['h1'])}</h1><p class="lead">{e(t['lead'])}</p>
 <a class="btn gold" href="{wa(t['msg'])}">{WA_ICON}{e(t['wa_btn'])}</a><p class="free">{e(t['free'])}</p></div>
 <img src="/assets/shop-full.webp" width="640" height="750" alt="{e(t['alt_shop'])}" fetchpriority="high"></div></div>
@@ -328,6 +364,27 @@ def legal(lang, kind):
             f'<p style="margin-top:30px"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></p></main>' + footer(t))
 
 
+LASTMOD = "2026-12-20"
+
+
+def llms():
+    """/llms.txt for AI assistants (GEO): the same facts as the page, both languages, nothing more."""
+    out = []
+    for lang in ("en", "ar"):
+        t = T[lang]
+        out.append(f"# {t['title']}\n\n> {t['desc']}\n")
+        out.append(f"{t['lead']}\n")
+        out.append(f"## {t['svc_t']}\n" + "".join(f"- {h}: {d}\n" for h, d, _ in t["svc"]))
+        out.append(f"## {t['how_t']}\n" + "".join(f"{i + 1}. {x}\n" for i, x in enumerate(t["how"])))
+        out.append(f"## {t['inc_t']}\n" + "".join(f"- {t['yes_t']}: {x}\n" for x in t["yes"]) +
+                   "".join(f"- {t['no_t']}: {x}\n" for x in t["no"]) + f"- {t['note']}\n")
+        out.append(f"## {t['ship_t']}\n" + "".join(f"- {h}: {d}\n" for h, d in t["ship"]))
+        out.append(f"## {t['faq_t']}\n" + "".join(f"- {q} {a}\n" for q, a in t["faq"]))
+        out.append(f"## {t['contact_t']}\n- WhatsApp: https://wa.me/{WA} ({WA_SHOW})\n- Email: {EMAIL}\n- Facebook: {FB}\n"
+                   f"- Instagram: {IG}\n- {SITE}{t['home']}\n")
+    return "\n".join(out)
+
+
 def write(rel, text):
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -342,13 +399,25 @@ if __name__ == "__main__":
         for kind in ("terms", "privacy"):
             write(f"{pre}{kind}/index.html", legal(lang, kind))
     t = T["ar"]
-    write("404.html", head(t, "نايا للشحن", t["desc"], "/404.html") + header(t, anchors=False) +
+    write("404.html", head(t, "نايا للشحن", t["desc"], "/404.html", noindex=True) + header(t, anchors=False) +
           f'<main class="legal" style="text-align:center"><h1>الصفحة غير موجودة · Page not found</h1><p style="margin:18px 0"><a href="/">نايا للشحن</a> · <a href="/en/">Naya Shipping</a></p>'
           f'<a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></main>' + footer(t))
     urls = ["/", "/en/", "/terms/", "/privacy/", "/en/terms/", "/en/privacy/"]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-          "".join(f"<url><loc>https://nayashipping.com{u}</loc></url>" for u in urls) + "</urlset>")
-    write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://nayashipping.com/sitemap.xml\n")
+    pair = {"/": "/en/", "/terms/": "/en/terms/", "/privacy/": "/en/privacy/"}
+    pair.update({v: k for k, v in list(pair.items())})
+
+    def alts(u):
+        ar, en = (u, pair[u]) if not u.startswith("/en/") else (pair[u], u)
+        return (f'<xhtml:link rel="alternate" hreflang="ar" href="{SITE}{ar}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{ar}"/>')
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+          'xmlns:xhtml="http://www.w3.org/1999/xhtml">' +
+          "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod>{alts(u)}</url>" for u in urls) + "</urlset>")
+    bots = ("Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot",
+            "Google-Extended", "Applebot", "Applebot-Extended")
+    write("robots.txt", "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
+          f"Sitemap: {SITE}/sitemap.xml\n")
+    write("llms.txt", llms())
     write("CNAME", "nayashipping.com\n")
     write(".nojekyll", "")
     print("built", sum(1 for _ in ROOT.rglob("*.html")), "pages")
