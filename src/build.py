@@ -1,6 +1,6 @@
 """Builds the Naya Shipping website (owner approved plan v3 + copy v3, 2026-12-16): one long page per language plus
-Terms and Privacy. Plain HTML + CSS, no cookies, no tracking; the only JavaScript is the tiny language-by-country redirect on "/". Output: ../site/
-Rules: no prices, no transit times, no customs promises, no route, no Syrian city, no "guaranteed/cheapest", no "!",
+Terms and Privacy. Plain HTML + CSS, no cookies of our own, no tracking; the one outside thing is the Google map (owner 2026-12-21); the only JavaScript is the tiny language-by-country redirect on "/". Output: ../site/
+Rules: no prices, no transit times, no customs promises, no route, no Syrian city except the map location (owner 2026-12-21), no "guaranteed/cheapest", no "!",
 no "our office/warehouse in China", buying for customers is said to be a paid service."""
 from __future__ import annotations
 
@@ -19,6 +19,8 @@ EMAIL = "info@nayashipping.com"
 FB, IG = "https://www.facebook.com/nayashipping", "https://www.instagram.com/nayashipping"
 UPDATED = {"ar": "16 ديسمبر 2026", "en": "16 December 2026", "zh": "2026年12月16日"}
 UPDATED_PRIVACY = {"ar": "21 ديسمبر 2026", "en": "21 December 2026", "zh": "2026年12月21日"}   # hosting line fixed
+GEO = "33.488304,36.258774"                 # Kafr Sousa, Damascus: the pin the owner gave (2026-12-21)
+MAP_URL = f"https://maps.google.com/?q={GEO}"
 LANGS = {"ar": ("", "عربي", "ar_AR"), "en": ("/en", "English", "en_US"), "zh": ("/zh", "中文", "zh_CN")}   # zh added 2026-12-21
 ZH_PAGES = ("/", "/terms/", "/privacy/")     # articles stay Arabic + English
 
@@ -98,6 +100,7 @@ T = {
        ("ما الأوراق التي أحتاجها؟", "فاتورة البضاعة وقائمة التعبئة من المورّد. ونخبرك بأي ورقة إضافية مع عرض السعر."),
        ("كيف أتابع شحنتي؟", "نرسل لك رابط تتبّع لكل شحنة، ونبقى معك على واتساب.")],
   contact_t="تواصل معنا", contact_lead="أسرع طريقة: واتساب.",
+  loc_t="موقعنا", loc="كفرسوسة، دمشق، سوريا", dir_btn="الاتجاهات", hl="ar",
   social=("فيسبوك", "إنستغرام"), terms="الشروط", privacy="الخصوصية", rights="نايا للشحن",
   articles="مقالات", articles_lead="دليل عملي للتجار الذين يستوردون من الصين.", more_t="مقالات أخرى", published="نُشر",
   alt_shop="تاجر سعيد في محل مليء بالبضاعة", alt_buy="شخصان ينظران إلى هاتف ويختاران عرضاً",
@@ -158,6 +161,7 @@ T = {
        ("What papers do I need?", "The commercial invoice and the packing list from your supplier. We tell you about any other paper with the quote."),
        ("How do I follow my shipment?", "You get a tracking link for every shipment, and we stay with you on WhatsApp.")],
   contact_t="Contact us", contact_lead="The fastest way is WhatsApp.",
+  loc_t="Our location", loc="Kafr Sousa, Damascus, Syria", dir_btn="Directions", hl="en",
   social=("Facebook", "Instagram"), terms="Terms", privacy="Privacy", rights="Naya Shipping",
   articles="Articles", articles_lead="Practical guides for traders who import from China.", more_t="More articles", published="Published",
   alt_shop="A happy trader in a full shop", alt_buy="Two people choosing an offer on a phone",
@@ -217,6 +221,7 @@ T = {
        ("需要什么单证？", "供应商提供的商业发票和装箱单。如需其他单证，我们会在报价时告诉您。"),
        ("怎么跟踪我的货物？", "每票货物都有一个跟踪链接，我们也会在WhatsApp上随时跟进。")],
   contact_t="联系我们", contact_lead="最快的方式是WhatsApp。",
+  loc_t="我们的位置", loc="叙利亚大马士革 Kafr Sousa", dir_btn="导航路线", hl="zh-CN",
   social=("Facebook", "Instagram"), terms="条款", privacy="隐私", rights="Naya Shipping",
   articles="文章", articles_lead="", more_t="", published="",
   alt_shop="一位满意的商家站在满货的店里", alt_buy="两个人在手机上选择报价",
@@ -237,7 +242,7 @@ LEGAL = {
   "privacy": ("الخصوصية", [
    ("من نحن", "نايا للشحن. للتواصل بشأن بياناتك: " + EMAIL),
    ("ما نجمعه", "ما ترسله لنا على واتساب أو فيسبوك أو إنستغرام أو بالبريد الإلكتروني: اسمك ورقم هاتفك وتفاصيل بضاعتك وصورها."),
-   ("هذا الموقع", "لا حسابات ولا نماذج ولا ملفات تعريف ارتباط (كوكيز) ولا أدوات تتبّع. الموقع مستضاف على خادم نستأجره، ويسجّل الخادم عناوين IP للزوار في سجلات تقنية لأغراض أمنية فقط، ولا نستخدمها لأي شيء آخر."),
+   ("هذا الموقع", "لا حسابات ولا نماذج، ولا نستخدم ملفات تعريف ارتباط (كوكيز) ولا أدوات تتبّع. الخريطة في الصفحة الرئيسية من Google: عند تحميلها يصل عنوان IP الخاص بك إلى Google، وقد تضع Google ملفات كوكيز خاصة بها وفق سياسة الخصوصية لديها. الموقع مستضاف على خادم نستأجره، ويسجّل الخادم عناوين IP للزوار في سجلات تقنية لأغراض أمنية فقط، ولا نستخدمها لأي شيء آخر."),
    ("واتساب وفيسبوك وإنستغرام", "تديرها شركة Meta، وتتعامل مع رسائلك وفق سياسة الخصوصية الخاصة بها، بما في ذلك عندما تصل إلينا عبر إعلان."),
    ("لماذا نستخدم بياناتك", "للرد عليك، وإعداد عروض الأسعار، وتنفيذ شحناتك."),
    ("مع من نشاركها", "فقط مع الجهات اللازمة لنقل شحنتك، مثل شركات الشحن والنقل، وفقط عندما تشحن معنا. لا نبيع بياناتك أبداً."),
@@ -259,7 +264,7 @@ LEGAL = {
   "privacy": ("Privacy", [
    ("Who we are", "Naya Shipping. For anything about your data: " + EMAIL),
    ("What we collect", "Whatever you send us on WhatsApp, Facebook, Instagram or by email: your name, phone number, and details and photos of your goods."),
-   ("This website", "No accounts, no forms, no cookies and no tracking. The site is hosted on a server we rent. The server records visitors' IP addresses in technical logs for security only, and we don't use them for anything else."),
+   ("This website", "No accounts and no forms, and we use no cookies and no tracking. The map on the home page comes from Google: when it loads, Google receives your IP address and may set its own cookies under its privacy policy. The site is hosted on a server we rent. The server records visitors' IP addresses in technical logs for security only, and we don't use them for anything else."),
    ("WhatsApp, Facebook and Instagram", "These are run by Meta, which handles your messages under its own privacy policy, including when you reach us through an ad."),
    ("Why we use your data", "To reply to you, prepare quotes and handle your shipments."),
    ("Who we share it with", "Only the companies needed to move your shipment, such as shipping and transport companies, and only when you ship with us. We never sell your data."),
@@ -281,7 +286,7 @@ LEGAL = {
   "privacy": ("隐私", [
    ("我们是谁", "Naya Shipping。关于您的数据的任何问题：" + EMAIL),
    ("我们收集什么", "您通过WhatsApp、Facebook、Instagram或电子邮件发给我们的内容：您的姓名、电话号码，以及货物的详细信息和照片。"),
-   ("本网站", "无账户、无表单、无Cookie、无跟踪。本网站托管于我们租用的服务器上。服务器仅出于安全目的在技术日志中记录访客的IP地址，我们不会将其用于任何其他用途。"),
+   ("本网站", "无账户、无表单，我们不使用Cookie，也不进行跟踪。首页地图由Google提供：加载时，Google会收到您的IP地址，并可能根据其隐私政策设置自己的Cookie。本网站托管于我们租用的服务器上。服务器仅出于安全目的在技术日志中记录访客的IP地址，我们不会将其用于任何其他用途。"),
    ("WhatsApp、Facebook和Instagram", "这些平台由Meta运营，Meta按照其自己的隐私政策处理您的消息，包括您通过广告联系我们时。"),
    ("我们为什么使用您的数据", "为了回复您、准备报价以及处理您的货运。"),
    ("我们与谁共享", "仅与运输您的货物所必需的公司共享，例如航运和运输公司，且仅在您与我们发货时。我们绝不出售您的数据。"),
@@ -353,6 +358,7 @@ summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none}summary::-
 summary::after{content:"+";float:inline-end;color:var(--teal);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
 details p{margin:0 0 16px;color:#3d5560}
 .contact{text-align:center}.contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.loc{text-align:center}.loc h2{margin-bottom:8px}.loc p{margin:0 0 18px}.loc iframe{display:block;width:100%;height:380px;border:0;border-radius:20px;margin:0 0 20px;background:var(--line)}
 .contact .phone{font-size:22px;font-weight:800;margin-top:16px;direction:ltr}
 footer{background:var(--navy);color:#cfe3e4;padding:26px 0 90px;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}footer a{color:#fff}
@@ -438,15 +444,17 @@ INDEXNOW_KEY = "7de6b2951b9ebee35dbe977d75ad6ab3"   # public by design: Bing/Ind
 
 
 def schema(lang):
-    """Structured data (SEO/AEO/GEO, 2026-12-20): only what the page already says. No price, time, city, address or
-    company number (no company registered yet)."""
+    """Structured data (SEO/AEO/GEO, 2026-12-20): only what the page already says. No price, time, street address or
+    company number (no company registered yet); the map pin since 2026-12-21."""
     t = T[lang]
     url = SITE + t["home"]
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Naya Shipping", "alternateName": "نايا للشحن",
            "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "image": SITE + f"/assets/og-{'ar' if lang == 'ar' else 'en'}.jpg",
            "email": EMAIL, "sameAs": [FB, IG],
            "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+1-929-556-2034",
-                            "url": f"https://wa.me/{WA}", "email": EMAIL, "availableLanguage": ["ar", "en"]}}
+                            "url": f"https://wa.me/{WA}", "email": EMAIL, "availableLanguage": ["ar", "en"]},
+           "location": {"@type": "Place", "name": t["loc"], "hasMap": MAP_URL,
+                        "geo": {"@type": "GeoCoordinates", "latitude": float(GEO.split(",")[0]), "longitude": float(GEO.split(",")[1])}}}
     site = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Naya Shipping",
             "alternateName": "نايا للشحن", "inLanguage": ["ar", "en", "zh"], "publisher": {"@id": SITE + "/#org"}}
     page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": t["title"], "description": t["desc"],
@@ -491,6 +499,9 @@ def home(lang):
 <section id="contact" class="contact"><div class="wrap"><h2>{e(t['contact_t'])}</h2><p>{e(t['contact_lead'])}</p>
 <div class="row"><a class="btn gold" href="{wa(t['msg'])}">{WA_ICON}{e(t['wa_btn'])}</a></div><div class="phone">{WA_SHOW}</div>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{FB}" rel="noopener">{e(t['social'][0])}</a> · <a href="{IG}" rel="noopener">{e(t['social'][1])}</a></p></div></section>
+<section id="location" class="alt loc"><div class="wrap"><h2>{e(t['loc_t'])}</h2><p>{e(t['loc'])}</p>
+<iframe src="https://maps.google.com/maps?q={GEO}&amp;z=16&amp;hl={t['hl']}&amp;output=embed" title="{e(t['loc_t'])}: {e(t['loc'])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">{e(t['dir_btn'])}</a></div></section>
 </main>""" + footer(t))
 
 
@@ -521,7 +532,7 @@ def llms():
         out.append(f"## {t['ship_t']}\n" + "".join(f"- {h}: {d}\n" for h, d in t["ship"]))
         out.append(f"## {t['faq_t']}\n" + "".join(f"- {q} {a}\n" for q, a in t["faq"]))
         out.append(f"## {t['contact_t']}\n- WhatsApp: https://wa.me/{WA} ({WA_SHOW})\n- Email: {EMAIL}\n- Facebook: {FB}\n"
-                   f"- Instagram: {IG}\n- {SITE}{t['home']}\n")
+                   f"- Instagram: {IG}\n- {SITE}{t['home']}\n- {t['loc_t']}: {t['loc']} ({MAP_URL})\n")
     return "\n".join(out)
 
 
