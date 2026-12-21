@@ -1,5 +1,5 @@
 """Builds the Naya Shipping website (owner approved plan v3 + copy v3, 2026-12-16): one long page per language plus
-Terms and Privacy. Plain HTML + CSS, no JavaScript, no cookies, no tracking. Output: ../site/
+Terms and Privacy. Plain HTML + CSS, no cookies, no tracking; the only JavaScript is the tiny language-by-country redirect on "/". Output: ../site/
 Rules: no prices, no transit times, no customs promises, no route, no Syrian city, no "guaranteed/cheapest", no "!",
 no "our office/warehouse in China", buying for customers is said to be a paid service."""
 from __future__ import annotations
@@ -18,6 +18,7 @@ WA_SHOW = "+1 929 556 2034"
 EMAIL = "info@nayashipping.com"
 FB, IG = "https://www.facebook.com/nayashipping", "https://www.instagram.com/nayashipping"
 UPDATED = {"ar": "16 ديسمبر 2026", "en": "16 December 2026", "zh": "2026年12月16日"}
+UPDATED_PRIVACY = {"ar": "21 ديسمبر 2026", "en": "21 December 2026", "zh": "2026年12月21日"}   # hosting line fixed
 LANGS = {"ar": ("", "عربي", "ar_AR"), "en": ("/en", "English", "en_US"), "zh": ("/zh", "中文", "zh_CN")}   # zh added 2026-12-21
 ZH_PAGES = ("/", "/terms/", "/privacy/")     # articles stay Arabic + English
 
@@ -236,7 +237,7 @@ LEGAL = {
   "privacy": ("الخصوصية", [
    ("من نحن", "نايا للشحن. للتواصل بشأن بياناتك: " + EMAIL),
    ("ما نجمعه", "ما ترسله لنا على واتساب أو فيسبوك أو إنستغرام أو بالبريد الإلكتروني: اسمك ورقم هاتفك وتفاصيل بضاعتك وصورها."),
-   ("هذا الموقع", "لا حسابات ولا نماذج ولا ملفات تعريف ارتباط (كوكيز) ولا أدوات تتبّع. الموقع مستضاف على GitHub Pages، وتسجّل GitHub عناوين IP للزوار لأغراض أمنية، ولا نتلقى نحن هذه السجلات."),
+   ("هذا الموقع", "لا حسابات ولا نماذج ولا ملفات تعريف ارتباط (كوكيز) ولا أدوات تتبّع. الموقع مستضاف على خادم نستأجره، ويسجّل الخادم عناوين IP للزوار في سجلات تقنية لأغراض أمنية فقط، ولا نستخدمها لأي شيء آخر."),
    ("واتساب وفيسبوك وإنستغرام", "تديرها شركة Meta، وتتعامل مع رسائلك وفق سياسة الخصوصية الخاصة بها، بما في ذلك عندما تصل إلينا عبر إعلان."),
    ("لماذا نستخدم بياناتك", "للرد عليك، وإعداد عروض الأسعار، وتنفيذ شحناتك."),
    ("مع من نشاركها", "فقط مع الجهات اللازمة لنقل شحنتك، مثل شركات الشحن والنقل، وفقط عندما تشحن معنا. لا نبيع بياناتك أبداً."),
@@ -258,7 +259,7 @@ LEGAL = {
   "privacy": ("Privacy", [
    ("Who we are", "Naya Shipping. For anything about your data: " + EMAIL),
    ("What we collect", "Whatever you send us on WhatsApp, Facebook, Instagram or by email: your name, phone number, and details and photos of your goods."),
-   ("This website", "No accounts, no forms, no cookies and no tracking. The site is hosted on GitHub Pages. GitHub records visitors' IP addresses for security, and we don't receive those records."),
+   ("This website", "No accounts, no forms, no cookies and no tracking. The site is hosted on a server we rent. The server records visitors' IP addresses in technical logs for security only, and we don't use them for anything else."),
    ("WhatsApp, Facebook and Instagram", "These are run by Meta, which handles your messages under its own privacy policy, including when you reach us through an ad."),
    ("Why we use your data", "To reply to you, prepare quotes and handle your shipments."),
    ("Who we share it with", "Only the companies needed to move your shipment, such as shipping and transport companies, and only when you ship with us. We never sell your data."),
@@ -280,7 +281,7 @@ LEGAL = {
   "privacy": ("隐私", [
    ("我们是谁", "Naya Shipping。关于您的数据的任何问题：" + EMAIL),
    ("我们收集什么", "您通过WhatsApp、Facebook、Instagram或电子邮件发给我们的内容：您的姓名、电话号码，以及货物的详细信息和照片。"),
-   ("本网站", "无账户、无表单、无Cookie、无跟踪。本网站托管于GitHub Pages。GitHub出于安全目的会记录访客的IP地址，我们不会收到这些记录。"),
+   ("本网站", "无账户、无表单、无Cookie、无跟踪。本网站托管于我们租用的服务器上。服务器仅出于安全目的在技术日志中记录访客的IP地址，我们不会将其用于任何其他用途。"),
    ("WhatsApp、Facebook和Instagram", "这些平台由Meta运营，Meta按照其自己的隐私政策处理您的消息，包括您通过广告联系我们时。"),
    ("我们为什么使用您的数据", "为了回复您、准备报价以及处理您的货运。"),
    ("我们与谁共享", "仅与运输您的货物所必需的公司共享，例如航运和运输公司，且仅在您与我们发货时。我们绝不出售您的数据。"),
@@ -379,6 +380,22 @@ def brand(t):
             f'<s>نايا للشحن</s></span></a>')
 
 
+# Language by country (owner 2026-12-21): only on the Arabic home page "/", only for a visitor arriving from outside
+# the site. Country comes from the device time zone (no IP lookup, no cookies, no storage); if the time zone is
+# neither Arab nor Chinese, the browser language decides (an Arabic phone in Turkey still gets Arabic); else English.
+# Search and preview bots are never redirected, so "/" stays indexed in Arabic.
+AR_TZ = ("Asia/Damascus Asia/Beirut Asia/Amman Asia/Baghdad Asia/Kuwait Asia/Riyadh Asia/Bahrain Asia/Qatar Asia/Dubai "
+         "Asia/Muscat Asia/Aden Asia/Gaza Asia/Hebron Africa/Cairo Africa/Tripoli Africa/Tunis Africa/Algiers "
+         "Africa/Casablanca Africa/El_Aaiun Africa/Khartoum Africa/Nouakchott Africa/Djibouti Africa/Mogadishu Indian/Comoro")
+ZH_TZ = "Asia/Shanghai Asia/Urumqi Asia/Chongqing Asia/Chungking Asia/Harbin Asia/Kashgar PRC Asia/Hong_Kong Asia/Macau"
+GEO_JS = ('(function(){try{var n=navigator,u=n.userAgent||"";if(n.webdriver||/bot|crawl|spider|slurp|preview|lighthouse|facebookexternal|whatsapp/i.test(u))return;'
+          'var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;'
+          'var z=(Intl.DateTimeFormat().resolvedOptions().timeZone||""),l=((n.languages&&n.languages[0])||n.language||"").slice(0,2).toLowerCase();'
+          f'var A="{AR_TZ}".split(" "),C="{ZH_TZ}".split(" "),g;'
+          'if(A.indexOf(z)>-1)return;if(C.indexOf(z)>-1)g="/zh/";else if(l=="ar")return;else g=l=="zh"?"/zh/":"/en/";'
+          'location.replace(g+location.search+location.hash)}catch(e){}})();')
+
+
 def head(t, title, desc, path, ld=None, noindex=False):
     me = "https://nayashipping.com" + path
     vs = variants(path)
@@ -386,7 +403,8 @@ def head(t, title, desc, path, ld=None, noindex=False):
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{LANGS[l][2]}">' for l in vs if l != t["lang"])
     ldj = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
            + "</script>") if ld else ""
-    return f"""<!doctype html><html lang="{t['lang']}" dir="{t['dir']}"><head><meta charset="utf-8">
+    geo = f"<script>{GEO_JS}</script>" if path == "/" and t["lang"] == "ar" else ""
+    return f"""<!doctype html><html lang="{t['lang']}" dir="{t['dir']}"><head><meta charset="utf-8">{geo}
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{me}">
 {alts}
@@ -482,7 +500,7 @@ def legal(lang, kind):
     path = LANGS[lang][0] + "/" + kind + "/"
     body = "".join(f"<h2>{i + 1}. {e(h)}</h2><p>{e(p)}</p>" for i, (h, p) in enumerate(parts))
     return (head(t, f"{title} · {t['rights']}", t["desc"], path) + header(t, anchors=False) +
-            f'<main class="legal"><h1>{e(title)}</h1><p class="upd">{L["updated"]}: {UPDATED[lang]}</p>{body}'
+            f'<main class="legal"><h1>{e(title)}</h1><p class="upd">{L["updated"]}: {(UPDATED_PRIVACY if kind == "privacy" else UPDATED)[lang]}</p>{body}'
             f'<p style="margin-top:30px"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></p></main>' + footer(t))
 
 
