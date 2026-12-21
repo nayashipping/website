@@ -486,6 +486,9 @@ def home(lang):
 <div class="hero"><div class="wrap"><div><h1>{e(t['h1'])}</h1><p class="lead">{e(t['lead'])}</p>
 <a class="btn gold" href="{wa(t['msg'])}">{WA_ICON}{e(t['wa_btn'])}</a><p class="free">{e(t['free'])}</p></div>
 <img src="/assets/shop-full.webp" width="640" height="750" alt="{e(t['alt_shop'])}" fetchpriority="high"></div></div>
+<section id="location" class="alt loc"><div class="wrap"><h2>{e(t['loc_t'])}</h2><p>{e(t['loc'])}</p>
+<iframe src="https://maps.google.com/maps?q={GEO}&amp;z=16&amp;hl={t['hl']}&amp;output=embed" title="{e(t['loc_t'])}: {e(t['loc'])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">{e(t['dir_btn'])}</a></div></section>
 <section id="how"><div class="wrap"><h2>{e(t['how_t'])}</h2><ol class="steps" style="list-style:none;padding:0;margin:0">{steps}</ol></div></section>
 <section id="services" class="alt"><div class="wrap"><h2>{e(t['svc_t'])}</h2><div class="cards">{cards}</div>
 <div class="split"><img src="/assets/together.webp" width="640" height="750" alt="{e(t['alt_buy'])}" loading="lazy">
@@ -499,9 +502,6 @@ def home(lang):
 <section id="contact" class="contact"><div class="wrap"><h2>{e(t['contact_t'])}</h2><p>{e(t['contact_lead'])}</p>
 <div class="row"><a class="btn gold" href="{wa(t['msg'])}">{WA_ICON}{e(t['wa_btn'])}</a></div><div class="phone">{WA_SHOW}</div>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{FB}" rel="noopener">{e(t['social'][0])}</a> · <a href="{IG}" rel="noopener">{e(t['social'][1])}</a></p></div></section>
-<section id="location" class="alt loc"><div class="wrap"><h2>{e(t['loc_t'])}</h2><p>{e(t['loc'])}</p>
-<iframe src="https://maps.google.com/maps?q={GEO}&amp;z=16&amp;hl={t['hl']}&amp;output=embed" title="{e(t['loc_t'])}: {e(t['loc'])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">{e(t['dir_btn'])}</a></div></section>
 </main>""" + footer(t))
 
 
