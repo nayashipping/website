@@ -17,7 +17,21 @@ WA = "19295562034"
 WA_SHOW = "+1 929 556 2034"
 EMAIL = "info@nayashipping.com"
 FB, IG = "https://www.facebook.com/nayashipping", "https://www.instagram.com/nayashipping"
-UPDATED = {"ar": "16 ديسمبر 2026", "en": "16 December 2026"}
+UPDATED = {"ar": "16 ديسمبر 2026", "en": "16 December 2026", "zh": "2026年12月16日"}
+LANGS = {"ar": ("", "عربي", "ar_AR"), "en": ("/en", "English", "en_US"), "zh": ("/zh", "中文", "zh_CN")}   # zh added 2026-12-21
+ZH_PAGES = ("/", "/terms/", "/privacy/")     # articles stay Arabic + English
+
+
+def variants(path):
+    """Every language version of a page: {lang: path}."""
+    base = path
+    for pre in ("/en", "/zh"):
+        if path.startswith(pre + "/"):
+            base = path[len(pre):]
+    out = {"ar": base, "en": "/en" + base}
+    if base in ZH_PAGES:
+        out["zh"] = "/zh" + base
+    return out
 ICON = (ROOT / "assets" / "icon.svg").read_text()
 e = html.escape
 
@@ -147,6 +161,65 @@ T = {
   articles="Articles", articles_lead="Practical guides for traders who import from China.", more_t="More articles", published="Published",
   alt_shop="A happy trader in a full shop", alt_buy="Two people choosing an offer on a phone",
  ),
+ "zh": dict(
+  dir="ltr", lang="zh", other="/", other_label="عربي", home="/zh/",
+  title="Naya Shipping | 从中国发货到叙利亚",
+  desc="从中国到叙利亚的拼箱（按立方米计费）和整箱运输，以及在中国代购。请通过WhatsApp联系我们。",
+  menu=[("how", "流程"), ("services", "服务"), ("included", "费用包含"), ("faq", "常见问题"), ("contact", "联系我们")],
+  wa_btn="通过WhatsApp联系我们", wa_short="WhatsApp",
+  msg="您好 Naya，我想咨询从中国发货的报价。",
+  msg_buy="您好 Naya，我想请你们在中国帮我采购商品。",
+  msg_list="您好 Naya，请把价格表发给我。",
+  h1="您的货物从中国运到叙利亚，步骤清晰",
+  lead="一箱货或一整个集装箱，您自己的货或由我们代购。通过WhatsApp告诉我们您的需求，我们给您发报价。",
+  free="订舱免费：订舱无需付款。",
+  how_t="流程",
+  how=["发给我们货物的照片或链接、数量，如有供应商请提供供应商名称。", "我们给您发报价，说明每一个步骤和每一项费用。",
+       "您的货物在中国收货，装货前我们发给您照片和尺寸。", "货物运往叙利亚，您会收到一个跟踪货物的链接。"],
+  nums="1234",
+  svc_t="服务",
+  svc=[("拼箱，按立方米计费", "无需装满一个集装箱。您的货物与其他商家的货物一起运输，您只按货物体积付费。", ""),
+       ("整箱", "一个20尺或40尺集装箱，只装您的货物。", ""),
+       ("在中国代购", "没有供应商？我们寻找供应商并比较报价，由您选择，然后我们采购、拍照并发货。这项服务收费，开始前会告诉您费用。一件也可以。", "付费服务"),
+       ("汽车和机器", "我们运输汽车（包括新电动汽车）、汽车配件和机器。请告诉我们型号、年份，以及是新车还是二手车。", "")],
+  buy_btn="通过WhatsApp委托我们代购",
+  buy_steps=["发来照片或链接和数量", "我们寻找并比较供应商报价", "您选择报价", "我们采购、拍照并发货"], buy_note="付费服务：开始前会告诉您费用。",
+  inc_t="运费包含什么", yes_t="包含", no_t="不包含",
+  yes=["免费订舱", "在中国收货，并提供照片和尺寸", "装货并运往叙利亚", "每票货物一个跟踪链接"],
+  no=[],
+  note="即使货物不足1立方米，也按1立方米计费 · 重货：1000公斤 = 1立方米 · 按收货时测量的尺寸计费。",
+  list_btn="通过WhatsApp索取价格表",
+  trust_t="为什么可以信任我们",
+  trust=["免费订舱，订舱无需付款", "装货前在中国拍照并测量", "书面报价列明每项费用，并提供书面清关费用估算",
+         "每票货物一个跟踪链接", "每一步都可以通过WhatsApp直接联系"],
+  ship_t="我们运输的货物",
+  ship=[("可以运输", "服装和面料、家居和厨房用品、配饰和礼品、玩具、配件、家具、建材和电器、包装材料、汽车和机器。"),
+        ("请先咨询", "电池及带电池的设备、液体和化妆品、磁铁、食品、药品、品牌商品。"),
+        ("不运输", "武器弹药、毒品、爆炸物和易燃品、假冒商品，以及任何违禁品。")],
+  unsure="不确定？通过WhatsApp发照片给我们。",
+  faq_t="常见问题",
+  faq=[("怎么开始？", "通过WhatsApp发给我们货物的照片或链接和数量，我们给您发报价。"),
+       ("从中国运到叙利亚要多少钱？", "取决于货物的立方米体积和货物种类。通过WhatsApp发给我们尺寸或照片，我们给您发书面报价。"),
+       ("订舱要付费吗？", "不需要，订舱免费。"),
+       ("最低要求是多少？", "一箱起运，最低按1立方米计费。"),
+       ("什么是拼箱（LCL）？", "您的货物与其他商家的货物装在同一个集装箱里，您只按自己货物的体积付费。"),
+       ("怎么计算立方米？", "一箱的长×宽×高（米），再乘以箱数。例如：60×40×30厘米的箱子 = 0.072立方米，50箱约3.6立方米。重货：每1000公斤按1立方米计算。"),
+       ("我没有供应商，你们能帮我采购吗？", "可以。这是付费服务：我们寻找并比较，您来选择，开始前会告诉您费用。"),
+       ("只买一件也可以吗？", "可以。在中国代购即使只有一件也是付费服务，开始前会告诉您费用。"),
+       ("你们运电动汽车吗？", "是的，我们运输汽车（包括新电动汽车）和汽车配件。请告诉我们型号、年份，以及是新车还是二手车。"),
+       ("清关怎么办？", "运费不包含清关费用。我们提供书面估算，报价会说明每一个步骤。"),
+       ("需要多长时间？", "我们在报价时告诉您预计时间，因为这取决于发运日期。"),
+       ("在中国把货发到哪里？", "订舱时我们会告诉您收货仓库的地址。"),
+       ("在叙利亚哪里提货？", "我们会在报价中告诉您具体信息，也可以安排送货。"),
+       ("你们运电池吗？", "只运部分类型。请把详细信息发给我们，以便在订舱前确认。"),
+       ("发货前会检查货物吗？", "货物在中国收货时我们会拍照和测量，并在装货前把照片发给您。"),
+       ("需要什么单证？", "供应商提供的商业发票和装箱单。如需其他单证，我们会在报价时告诉您。"),
+       ("怎么跟踪我的货物？", "每票货物都有一个跟踪链接，我们也会在WhatsApp上随时跟进。")],
+  contact_t="联系我们", contact_lead="最快的方式是WhatsApp。",
+  social=("Facebook", "Instagram"), terms="条款", privacy="隐私", rights="Naya Shipping",
+  articles="文章", articles_lead="", more_t="", published="",
+  alt_shop="一位满意的商家站在满货的店里", alt_buy="两个人在手机上选择报价",
+ ),
 }
 
 LEGAL = {
@@ -194,6 +267,28 @@ LEGAL = {
    ("Changes", "We may update this page. The date at the top shows the latest version.")]),
   "updated": "Last updated",
  },
+ "zh": {
+  "terms": ("条款", [
+   ("我们是谁", "“Naya Shipping”（«نايا للشحن»）是一个商号。联系方式：" + EMAIL),
+   ("本网站", "本网站仅提供一般信息，不构成有约束力的要约或合同。我们不通过本网站收取任何款项。"),
+   ("报价", "索取报价免费且无任何义务。报价仅在我们通过WhatsApp或电子邮件以书面形式向您确认后才有效，且仅适用于报价中所述的货物。为您代购商品是付费服务，费用在开始前以书面形式约定。"),
+   ("您的货物", "您必须准确描述您的货物，确保货物可以合法出口中国并进入叙利亚，并提供我们要求的单证。最低按1立方米计费；重货：1000公斤 = 1立方米；按我们的测量计费。"),
+   ("我们拒收的货物", "首页“不运输”中列出的货物，以及我们认为违法的任何货物。"),
+   ("货运", "每票货物均以书面形式确认，并适用其各自的条款。"),
+   ("修改", "我们可能会更新这些条款。页面顶部的日期显示最新版本。"),
+   ("联系方式", EMAIL + " 或 WhatsApp。")]),
+  "privacy": ("隐私", [
+   ("我们是谁", "Naya Shipping。关于您的数据的任何问题：" + EMAIL),
+   ("我们收集什么", "您通过WhatsApp、Facebook、Instagram或电子邮件发给我们的内容：您的姓名、电话号码，以及货物的详细信息和照片。"),
+   ("本网站", "无账户、无表单、无Cookie、无跟踪。本网站托管于GitHub Pages。GitHub出于安全目的会记录访客的IP地址，我们不会收到这些记录。"),
+   ("WhatsApp、Facebook和Instagram", "这些平台由Meta运营，Meta按照其自己的隐私政策处理您的消息，包括您通过广告联系我们时。"),
+   ("我们为什么使用您的数据", "为了回复您、准备报价以及处理您的货运。"),
+   ("我们与谁共享", "仅与运输您的货物所必需的公司共享，例如航运和运输公司，且仅在您与我们发货时。我们绝不出售您的数据。"),
+   ("保存多久", "仅在我们回复您和处理您的货运所需的时间内保存。"),
+   ("您的权利", "您可以要求我们查看、更正或删除您的数据：" + EMAIL),
+   ("修改", "我们可能会更新本页面。页面顶部的日期显示最新版本。")]),
+  "updated": "最后更新",
+ },
 }
 
 CSS = """
@@ -203,6 +298,7 @@ CSS = """
 :root{--teal:#0d6e78;--navy:#10313f;--gold:#e0a43a;--cream:#f6f1e7;--line:#e7dfd0}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Sans",Tahoma,sans-serif;color:var(--navy);background:#fff;line-height:1.65;font-size:17px}
+html[lang=zh] body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
 a{color:var(--teal)}img{max-width:100%;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
@@ -284,19 +380,21 @@ def brand(t):
 
 
 def head(t, title, desc, path, ld=None, noindex=False):
-    alt = "https://nayashipping.com" + (t["other"] if path in ("/", "/en/") else ("/en" + path if t["lang"] == "ar" else path.replace("/en", "", 1)))
     me = "https://nayashipping.com" + path
+    vs = variants(path)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://nayashipping.com{u}">' for l, u in vs.items())
+    og_alt = "".join(f'<meta property="og:locale:alternate" content="{LANGS[l][2]}">' for l in vs if l != t["lang"])
     ldj = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
            + "</script>") if ld else ""
     return f"""<!doctype html><html lang="{t['lang']}" dir="{t['dir']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{me}">
-<link rel="alternate" hreflang="{t['lang']}" href="{me}"><link rel="alternate" hreflang="{'en' if t['lang'] == 'ar' else 'ar'}" href="{alt}">
-<link rel="alternate" hreflang="x-default" href="{me if t['lang'] == 'ar' else alt}">{'<meta name="robots" content="noindex">' if noindex else ''}
+{alts}
+<link rel="alternate" hreflang="x-default" href="https://nayashipping.com{vs['ar']}">{'<meta name="robots" content="noindex">' if noindex else ''}
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#10313f">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{me}"><meta property="og:image" content="https://nayashipping.com/assets/og-{t['lang']}.jpg">
-<meta property="og:locale" content="{'ar_AR' if t['lang'] == 'ar' else 'en_US'}"><meta property="og:locale:alternate" content="{'en_US' if t['lang'] == 'ar' else 'ar_AR'}">
+<meta property="og:url" content="{me}"><meta property="og:image" content="https://nayashipping.com/assets/og-{'ar' if t['lang'] == 'ar' else 'en'}.jpg">
+<meta property="og:locale" content="{LANGS[t['lang']][2]}">{og_alt}
 <meta property="og:site_name" content="{e(t['rights'])}"><meta name="twitter:card" content="summary_large_image">
 {ldj}
 <style>{CSS}</style></head><body>"""
@@ -305,13 +403,13 @@ def head(t, title, desc, path, ld=None, noindex=False):
 def header(t, anchors=True):
     menu = "".join(f'<a href="{t["home"] if not anchors else ""}#{k}">{e(v)}</a>' for k, v in t["menu"])
     return (f'<header><div class="wrap bar">{brand(t)}<nav class="menu" aria-label="Sections">{menu}</nav>'
-            f'<a class="lang" href="{t["other"]}" hreflang="{"en" if t["lang"] == "ar" else "ar"}">{t["other_label"]}</a>'
+            + "".join(f'<a class="lang" href="{LANGS[l][0]}/" hreflang="{l}" lang="{l}">{LANGS[l][1]}</a>' for l in LANGS if l != t["lang"]) +
             f'<a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_short"])}</a></div></header>')
 
 
 def footer(t):
-    p = "" if t["lang"] == "ar" else "/en"
-    art = f'<a href="{p}/articles/">{e(t["articles"])}</a> · ' if ARTICLES_ON else ""
+    p = LANGS[t["lang"]][0]
+    art = f'<a href="{p}/articles/">{e(t["articles"])}</a> · ' if ARTICLES_ON and t["lang"] != "zh" else ""
     return (f'<footer><div class="wrap"><span>© 2026 {e(t["rights"])}</span><span><a href="{p}/terms/">{e(t["terms"])}</a> · '
             f'<a href="{p}/privacy/">{e(t["privacy"])}</a> · {art}<a href="mailto:{EMAIL}">{EMAIL}</a></span></div></footer>'
             f'<div class="wa-bar"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></div></body></html>')
@@ -327,16 +425,16 @@ def schema(lang):
     t = T[lang]
     url = SITE + t["home"]
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Naya Shipping", "alternateName": "نايا للشحن",
-           "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "image": SITE + f"/assets/og-{lang}.jpg",
+           "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "image": SITE + f"/assets/og-{'ar' if lang == 'ar' else 'en'}.jpg",
            "email": EMAIL, "sameAs": [FB, IG],
            "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+1-929-556-2034",
                             "url": f"https://wa.me/{WA}", "email": EMAIL, "availableLanguage": ["ar", "en"]}}
     site = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Naya Shipping",
-            "alternateName": "نايا للشحن", "inLanguage": ["ar", "en"], "publisher": {"@id": SITE + "/#org"}}
+            "alternateName": "نايا للشحن", "inLanguage": ["ar", "en", "zh"], "publisher": {"@id": SITE + "/#org"}}
     page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": t["title"], "description": t["desc"],
             "inLanguage": lang, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#org"},
             "primaryImageOfPage": SITE + "/assets/shop-full.webp"}
-    syria = {"@type": "Country", "name": "Syria" if lang == "en" else "سوريا"}
+    syria = {"@type": "Country", "name": {"ar": "سوريا", "en": "Syria", "zh": "叙利亚"}[lang]}
     services = [{"@type": "Service", "@id": url + f"#service-{i + 1}", "name": h, "description": d, "provider": {"@id": SITE + "/#org"},
                  "areaServed": syria, "availableChannel": {"@type": "ServiceChannel", "serviceUrl": f"https://wa.me/{WA}"},
                  "serviceType": ("Freight shipping", "Freight shipping", "Sourcing", "Vehicle and machinery shipping")[i]}
@@ -381,20 +479,20 @@ def home(lang):
 def legal(lang, kind):
     t, L = T[lang], LEGAL[lang]
     title, parts = L[kind]
-    path = ("/" if lang == "ar" else "/en/") + kind + "/"
+    path = LANGS[lang][0] + "/" + kind + "/"
     body = "".join(f"<h2>{i + 1}. {e(h)}</h2><p>{e(p)}</p>" for i, (h, p) in enumerate(parts))
     return (head(t, f"{title} · {t['rights']}", t["desc"], path) + header(t, anchors=False) +
             f'<main class="legal"><h1>{e(title)}</h1><p class="upd">{L["updated"]}: {UPDATED[lang]}</p>{body}'
             f'<p style="margin-top:30px"><a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></p></main>' + footer(t))
 
 
-LASTMOD = "2026-12-20"
+LASTMOD = "2026-12-21"
 
 
 def llms():
     """/llms.txt for AI assistants (GEO): the same facts as the page, both languages, nothing more."""
     out = []
-    for lang in ("en", "ar"):
+    for lang in ("en", "ar", "zh"):
         t = T[lang]
         out.append(f"# {t['title']}\n\n> {t['desc']}\n")
         out.append(f"{t['lead']}\n")
@@ -461,7 +559,8 @@ def write(rel, text):
 if __name__ == "__main__":
     write("index.html", home("ar"))
     write("en/index.html", home("en"))
-    for lang, pre in (("ar", ""), ("en", "en/")):
+    write("zh/index.html", home("zh"))
+    for lang, pre in (("ar", ""), ("en", "en/"), ("zh", "zh/")):
         for kind in ("terms", "privacy"):
             write(f"{pre}{kind}/index.html", legal(lang, kind))
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -479,18 +578,15 @@ if __name__ == "__main__":
             write(f"{pre}articles/{a['slug']}/index.html", article_page(lang, a))
     t = T["ar"]
     write("404.html", head(t, "نايا للشحن", t["desc"], "/404.html", noindex=True) + header(t, anchors=False) +
-          f'<main class="legal" style="text-align:center"><h1>الصفحة غير موجودة · Page not found</h1><p style="margin:18px 0"><a href="/">نايا للشحن</a> · <a href="/en/">Naya Shipping</a></p>'
+          f'<main class="legal" style="text-align:center"><h1>الصفحة غير موجودة · Page not found</h1><p style="margin:18px 0"><a href="/">نايا للشحن</a> · <a href="/en/">Naya Shipping</a> · <a href="/zh/">中文</a></p>'
           f'<a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></main>' + footer(t))
-    urls = ["/", "/en/", "/terms/", "/privacy/", "/en/terms/", "/en/privacy/"] + (["/articles/", "/en/articles/"] if ARTICLES else [])
+    urls = ["/", "/en/", "/zh/", "/terms/", "/privacy/", "/en/terms/", "/en/privacy/", "/zh/terms/", "/zh/privacy/"] + (["/articles/", "/en/articles/"] if ARTICLES else [])
     for a in ARTICLES:
         urls += [f"/articles/{a['slug']}/", f"/en/articles/{a['slug']}/"]
-    pair = {u: ("/en/" if u == "/" else "/en" + u) for u in urls if not u.startswith("/en/")}
-    pair.update({v: k for k, v in list(pair.items())})
-
     def alts(u):
-        ar, en = (u, pair[u]) if not u.startswith("/en/") else (pair[u], u)
-        return (f'<xhtml:link rel="alternate" hreflang="ar" href="{SITE}{ar}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/>'
-                f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{ar}"/>')
+        vs = variants(u)
+        return ("".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{x}"/>' for l, x in vs.items()) +
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{vs["ar"]}"/>')
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">' +
           "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod>{alts(u)}</url>" for u in urls) + "</urlset>")
