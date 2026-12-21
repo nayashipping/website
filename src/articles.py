@@ -8,7 +8,7 @@ ARTICLES = [
   slug="cbm", date="2026-12-20",
   ar=dict(
    title="كيف تحسب حجم بضاعتك بالمتر المكعب؟",
-   desc="طريقة بسيطة لحساب المتر المكعب لشحنتك من الصين، مع مثال وحساب البضائع الثقيلة ونصائح لتقليل الحجم.",
+   desc="طريقة بسيطة لحساب المتر المكعب لشحنتك من الصين، مع مثال ونصائح لتقليل الحجم.",
    body=[
     ("p", "في الشحن الجزئي من الصين تدفع حسب الحجم الذي تشغله بضاعتك في الحاوية، ويُقاس بالمتر المكعب (م³). إذا عرفت الحجم قبل أن تطلب من المورّد، تستطيع أن تقدّر الشحنة وتطلب عرض سعر أدق."),
     ("h2", "الحساب خطوة بخطوة"),
@@ -18,8 +18,6 @@ ARTICLES = [
             "اضرب حجم الكرتونة بعدد الكراتين: هذا حجم الشحنة كلها."]),
     ("h2", "مثال"),
     ("p", "كرتونة قياسها 60 × 40 × 30 سم. بالمتر: 0.6 × 0.4 × 0.3 = 0.072 م³. إذا كان لديك 50 كرتونة: 0.072 × 50 = 3.6 م³ تقريباً."),
-    ("h2", "البضائع الثقيلة"),
-    ("p", "بعض البضائع صغيرة الحجم لكنها ثقيلة، مثل القطع المعدنية والأدوات. لذلك يُحسب كل 1000 كغ كأنه 1 م³، ويُعتمد الأكبر بين الحجم والوزن. مثال: شحنة حجمها 1 م³ ووزنها 1500 كغ تُحسب 1.5 م³."),
     ("h2", "نصائح لتقليل الحجم"),
     ("ul", ["اطلب من المورّد قياسات الكرتونة ووزنها قبل الدفع، لا بعد التحميل.",
             "اسأل إن كان يمكن تعبئة عدد أكبر في الكرتونة الواحدة دون أن تتضرر البضاعة.",
@@ -29,7 +27,7 @@ ARTICLES = [
    ]),
   en=dict(
    title="How to work out your shipment's volume in cubic metres",
-   desc="A simple way to work out the cubic metres of a shipment from China, with an example, heavy goods and tips to reduce volume.",
+   desc="A simple way to work out the cubic metres of a shipment from China, with an example and tips to reduce volume.",
    body=[
     ("p", "With a part load from China you pay for the space your goods take in the container, measured in cubic metres (m³). If you know the volume before you order from your supplier, you can plan the shipment and ask for a more accurate quote."),
     ("h2", "Step by step"),
@@ -39,8 +37,6 @@ ARTICLES = [
             "Multiply by the number of cartons: that is the volume of the whole shipment."]),
     ("h2", "Example"),
     ("p", "A carton of 60 × 40 × 30 cm. In metres: 0.6 × 0.4 × 0.3 = 0.072 m³. For 50 cartons: 0.072 × 50 = about 3.6 m³."),
-    ("h2", "Heavy goods"),
-    ("p", "Some goods are small but heavy, such as metal parts and tools. So every 1,000 kg counts as 1 m³, and the larger of volume and weight is used. Example: 1 m³ that weighs 1,500 kg counts as 1.5 m³."),
     ("h2", "Tips to reduce volume"),
     ("ul", ["Ask your supplier for the carton size and weight before you pay, not after loading.",
             "Ask whether more pieces can go in one carton without damage.",

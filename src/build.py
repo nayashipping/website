@@ -17,7 +17,7 @@ WA = "19295562034"
 WA_SHOW = "+1 929 556 2034"
 EMAIL = "info@nayashipping.com"
 FB, IG = "https://www.facebook.com/nayashipping", "https://www.instagram.com/nayashipping"
-UPDATED = {"ar": "16 ديسمبر 2026", "en": "16 December 2026", "zh": "2026年12月16日"}
+UPDATED = {"ar": "21 ديسمبر 2026", "en": "21 December 2026", "zh": "2026年12月21日"}   # weight rule removed
 UPDATED_PRIVACY = {"ar": "21 ديسمبر 2026", "en": "21 December 2026", "zh": "2026年12月21日"}   # hosting line fixed
 GEO = "33.488304,36.258774"                 # Kafr Sousa, Damascus: the pin the owner gave (2026-12-21)
 MAP_URL = f"https://maps.google.com/?q={GEO}"
@@ -71,7 +71,7 @@ T = {
   yes=["الحجز مجاناً", "استلام البضاعة في الصين مع صور وقياسات", "التحميل والشحن إلى سوريا", "رابط تتبّع لكل شحنة"],
   no=["الجمارك والتخليص في سوريا (نعطيك تقديراً مكتوباً)", "التوصيل داخل سوريا (يمكن ترتيبه عند الطلب)",
       "نقل البضاعة من المورّد إلى مستودع الاستلام في الصين (نرتّبه عند الطلب بسعر منفصل)"],
-  note="أقل حساب 1 متر مكعب حتى لو كانت الشحنة أصغر · البضائع الثقيلة: كل 1000 كغ = 1 متر مكعب · الحساب حسب القياس عند الاستلام.",
+  note="أقل حساب 1 متر مكعب حتى لو كانت الشحنة أصغر · الحساب حسب القياس عند الاستلام.",
   list_btn="اطلب قائمة الأسعار على واتساب",
   trust_t="لماذا تطمئن معنا",
   trust=["الحجز مجاني، ولا دفع للحجز", "صور وقياسات بضاعتك في الصين قبل التحميل", "عرض سعر مكتوب يوضّح كل تكلفة، وتقدير مكتوب للجمارك",
@@ -87,7 +87,7 @@ T = {
        ("هل أدفع شيئاً للحجز؟", "لا، الحجز مجاني."),
        ("كم أقل كمية؟", "نشحن من كرتونة واحدة، وأقل حساب 1 متر مكعب."),
        ("ما هو الشحن الجزئي؟", "تُشحن بضاعتك مع بضائع تجار آخرين في الحاوية نفسها، وتدفع حسب حجم بضاعتك فقط."),
-       ("كيف أحسب المتر المكعب؟", "الطول × العرض × الارتفاع بالمتر لكل كرتونة، ثم اضربه بعدد الكراتين. مثال: كرتونة 60×40×30 سم = 0.072 م³، و50 كرتونة ≈ 3.6 م³. البضائع الثقيلة: كل 1000 كغ تُحسب 1 م³."),
+       ("كيف أحسب المتر المكعب؟", "الطول × العرض × الارتفاع بالمتر لكل كرتونة، ثم اضربه بعدد الكراتين. مثال: كرتونة 60×40×30 سم = 0.072 م³، و50 كرتونة ≈ 3.6 م³."),
        ("ليس لدي مورّد، هل تشترون لي؟", "نعم، هذه خدمة مدفوعة: نبحث ونقارن وأنت تختار، ونخبرك بالأجور قبل أن نبدأ."),
        ("هل تشترون لي قطعة واحدة فقط؟", "نعم. الشراء من الصين خدمة مدفوعة حتى لو كانت قطعة واحدة، ونخبرك بأجورها قبل أن نبدأ."),
        ("هل تشحنون السيارات الكهربائية؟", "نعم، نشحن السيارات ومنها الكهربائية الجديدة، وقطع السيارات. أرسل لنا الموديل والسنة وهل هي جديدة أم مستعملة."),
@@ -132,7 +132,7 @@ T = {
   yes=["Free booking", "Receiving in China, with photos and measurements", "Loading and shipping to Syria", "A tracking link for every shipment"],
   no=["Syrian customs and clearance (written estimate provided)", "Delivery inside Syria (can be arranged)",
       "Transport from your supplier to the receiving warehouse in China (arranged on request, priced separately)"],
-  note="Minimum charge 1 m³ even if the shipment is smaller · Heavy goods: 1,000 kg = 1 m³ · Billed on the measurements taken at receiving.",
+  note="Minimum charge 1 m³ even if the shipment is smaller · Billed on the measurements taken at receiving.",
   list_btn="Ask for the price list on WhatsApp",
   trust_t="Why you can trust us",
   trust=["Free booking, no payment to book", "Photos and measurements in China before loading", "A written quote with every cost, and a written customs estimate",
@@ -148,7 +148,7 @@ T = {
        ("Do I pay anything to book?", "No, booking is free."),
        ("What is the minimum?", "We ship from one carton, and the minimum charge is 1 m³."),
        ("What is a part load (LCL)?", "Your goods travel in the same container as other traders' goods, and you pay only for the volume of your goods."),
-       ("How do I work out cubic metres?", "Length × width × height in metres for one carton, times the number of cartons. Example: a 60×40×30 cm carton = 0.072 m³, so 50 cartons ≈ 3.6 m³. Heavy goods: every 1,000 kg counts as 1 m³."),
+       ("How do I work out cubic metres?", "Length × width × height in metres for one carton, times the number of cartons. Example: a 60×40×30 cm carton = 0.072 m³, so 50 cartons ≈ 3.6 m³."),
        ("I have no supplier. Can you buy for me?", "Yes. It is a paid service: we search and compare, you choose, and we tell you the fee before we start."),
        ("Can you buy just one item for me?", "Yes. Buying in China is a paid service even for one item, and we tell you the fee before we start."),
        ("Do you ship electric cars?", "Yes, we ship cars, including new electric cars, and car parts. Send us the model, the year, and whether it is new or used."),
@@ -192,7 +192,7 @@ T = {
   inc_t="运费包含什么", yes_t="包含", no_t="不包含",
   yes=["免费订舱", "在中国收货，并提供照片和尺寸", "装货并运往叙利亚", "每票货物一个跟踪链接"],
   no=[],
-  note="即使货物不足1立方米，也按1立方米计费 · 重货：1000公斤 = 1立方米 · 按收货时测量的尺寸计费。",
+  note="即使货物不足1立方米，也按1立方米计费 · 按收货时测量的尺寸计费。",
   list_btn="通过WhatsApp索取价格表",
   trust_t="为什么可以信任我们",
   trust=["免费订舱，订舱无需付款", "装货前在中国拍照并测量", "书面报价列明每项费用，并提供书面清关费用估算",
@@ -208,7 +208,7 @@ T = {
        ("订舱要付费吗？", "不需要，订舱免费。"),
        ("最低要求是多少？", "一箱起运，最低按1立方米计费。"),
        ("什么是拼箱（LCL）？", "您的货物与其他商家的货物装在同一个集装箱里，您只按自己货物的体积付费。"),
-       ("怎么计算立方米？", "一箱的长×宽×高（米），再乘以箱数。例如：60×40×30厘米的箱子 = 0.072立方米，50箱约3.6立方米。重货：每1000公斤按1立方米计算。"),
+       ("怎么计算立方米？", "一箱的长×宽×高（米），再乘以箱数。例如：60×40×30厘米的箱子 = 0.072立方米，50箱约3.6立方米。"),
        ("我没有供应商，你们能帮我采购吗？", "可以。这是付费服务：我们寻找并比较，您来选择，开始前会告诉您费用。"),
        ("只买一件也可以吗？", "可以。在中国代购即使只有一件也是付费服务，开始前会告诉您费用。"),
        ("你们运电动汽车吗？", "是的，我们运输汽车（包括新电动汽车）和汽车配件。请告诉我们型号、年份，以及是新车还是二手车。"),
@@ -234,7 +234,7 @@ LEGAL = {
    ("من نحن", "«نايا للشحن» (Naya Shipping) اسم تجاري. للتواصل: " + EMAIL),
    ("هذا الموقع", "يقدّم هذا الموقع معلومات عامة فقط، وليس عرضاً ملزماً أو عقداً. لا نقبل أي دفعة عبر هذا الموقع."),
    ("عروض الأسعار", "طلب عرض السعر مجاني ودون أي التزام. يصبح العرض سارياً فقط عندما نؤكده لك كتابياً على واتساب أو بالبريد الإلكتروني، وللبضاعة الموصوفة فيه فقط. الشراء نيابةً عنك خدمة مدفوعة، وتُتفق أجورها كتابياً قبل أن نبدأ."),
-   ("بضاعتك", "عليك أن تصف بضاعتك بدقة، وأن تتأكد من أنه يجوز قانونياً تصديرها من الصين ودخولها إلى سوريا، وأن تقدّم الأوراق التي نطلبها. أقل حساب 1 متر مكعب، والبضائع الثقيلة: كل 1000 كغ = 1 متر مكعب، والحساب حسب قياساتنا."),
+   ("بضاعتك", "عليك أن تصف بضاعتك بدقة، وأن تتأكد من أنه يجوز قانونياً تصديرها من الصين ودخولها إلى سوريا، وأن تقدّم الأوراق التي نطلبها. أقل حساب 1 متر مكعب، والحساب حسب قياساتنا."),
    ("بضائع لا نقبلها", "البضائع المذكورة تحت «لا نشحن» في الصفحة الرئيسية، وأي بضاعة نرى أنها مخالفة للقانون."),
    ("الشحنات", "تُؤكَّد كل شحنة كتابياً بشروطها الخاصة."),
    ("التعديلات", "قد نحدّث هذه الشروط، ويظهر تاريخ آخر تحديث في أعلى الصفحة."),
@@ -256,7 +256,7 @@ LEGAL = {
    ("Who we are", "\"Naya Shipping\" («نايا للشحن») is a trade name. Contact: " + EMAIL),
    ("This website", "This website gives general information only. It is not a binding offer or a contract. We do not accept any payment through this website."),
    ("Quotes", "Asking for a quote is free and without obligation. A quote applies only when we confirm it to you in writing, on WhatsApp or by email, and only for the goods it describes. Buying goods for you is a paid service, and its fee is agreed in writing before we start."),
-   ("Your goods", "You must describe your goods accurately, make sure they may legally leave China and enter Syria, and provide the documents we ask for. The minimum charge is 1 m³; heavy goods: 1,000 kg = 1 m³; billed on our measurements."),
+   ("Your goods", "You must describe your goods accurately, make sure they may legally leave China and enter Syria, and provide the documents we ask for. The minimum charge is 1 m³, billed on our measurements."),
    ("Goods we refuse", "The goods listed under \"We don't ship\" on the home page, and any goods we believe are illegal."),
    ("Shipments", "Each shipment is confirmed in writing, with its own terms."),
    ("Changes", "We may update these terms. The date at the top shows the latest version."),
@@ -278,7 +278,7 @@ LEGAL = {
    ("我们是谁", "“Naya Shipping”（«نايا للشحن»）是一个商号。联系方式：" + EMAIL),
    ("本网站", "本网站仅提供一般信息，不构成有约束力的要约或合同。我们不通过本网站收取任何款项。"),
    ("报价", "索取报价免费且无任何义务。报价仅在我们通过WhatsApp或电子邮件以书面形式向您确认后才有效，且仅适用于报价中所述的货物。为您代购商品是付费服务，费用在开始前以书面形式约定。"),
-   ("您的货物", "您必须准确描述您的货物，确保货物可以合法出口中国并进入叙利亚，并提供我们要求的单证。最低按1立方米计费；重货：1000公斤 = 1立方米；按我们的测量计费。"),
+   ("您的货物", "您必须准确描述您的货物，确保货物可以合法出口中国并进入叙利亚，并提供我们要求的单证。最低按1立方米计费；按我们的测量计费。"),
    ("我们拒收的货物", "首页“不运输”中列出的货物，以及我们认为违法的任何货物。"),
    ("货运", "每票货物均以书面形式确认，并适用其各自的条款。"),
    ("修改", "我们可能会更新这些条款。页面顶部的日期显示最新版本。"),

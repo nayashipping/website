@@ -21,7 +21,7 @@ One carton or a full container, your goods or bought by us. Send us what you nee
 - Included: Receiving in China, with photos and measurements
 - Included: Loading and shipping to Syria
 - Included: A tracking link for every shipment
-- Minimum charge 1 m³ even if the shipment is smaller · Heavy goods: 1,000 kg = 1 m³ · Billed on the measurements taken at receiving.
+- Minimum charge 1 m³ even if the shipment is smaller · Billed on the measurements taken at receiving.
 
 ## What we ship
 - We ship: Clothes and fabrics, home and kitchen goods, accessories and gifts, toys, spare parts, furniture, building and electrical goods, packaging, cars and machines.
@@ -34,7 +34,7 @@ One carton or a full container, your goods or bought by us. Send us what you nee
 - Do I pay anything to book? No, booking is free.
 - What is the minimum? We ship from one carton, and the minimum charge is 1 m³.
 - What is a part load (LCL)? Your goods travel in the same container as other traders' goods, and you pay only for the volume of your goods.
-- How do I work out cubic metres? Length × width × height in metres for one carton, times the number of cartons. Example: a 60×40×30 cm carton = 0.072 m³, so 50 cartons ≈ 3.6 m³. Heavy goods: every 1,000 kg counts as 1 m³.
+- How do I work out cubic metres? Length × width × height in metres for one carton, times the number of cartons. Example: a 60×40×30 cm carton = 0.072 m³, so 50 cartons ≈ 3.6 m³.
 - I have no supplier. Can you buy for me? Yes. It is a paid service: we search and compare, you choose, and we tell you the fee before we start.
 - Can you buy just one item for me? Yes. Buying in China is a paid service even for one item, and we tell you the fee before we start.
 - Do you ship electric cars? Yes, we ship cars, including new electric cars, and car parts. Send us the model, the year, and whether it is new or used.
@@ -78,7 +78,7 @@ One carton or a full container, your goods or bought by us. Send us what you nee
 - يشمل: استلام البضاعة في الصين مع صور وقياسات
 - يشمل: التحميل والشحن إلى سوريا
 - يشمل: رابط تتبّع لكل شحنة
-- أقل حساب 1 متر مكعب حتى لو كانت الشحنة أصغر · البضائع الثقيلة: كل 1000 كغ = 1 متر مكعب · الحساب حسب القياس عند الاستلام.
+- أقل حساب 1 متر مكعب حتى لو كانت الشحنة أصغر · الحساب حسب القياس عند الاستلام.
 
 ## ماذا نشحن
 - نشحن: الملابس والأقمشة، الأدوات المنزلية والمطبخ، الإكسسوارات والهدايا، الألعاب، قطع الغيار، الأثاث، أدوات البناء والكهرباء، مواد التغليف، والسيارات والآلات.
@@ -91,7 +91,7 @@ One carton or a full container, your goods or bought by us. Send us what you nee
 - هل أدفع شيئاً للحجز؟ لا، الحجز مجاني.
 - كم أقل كمية؟ نشحن من كرتونة واحدة، وأقل حساب 1 متر مكعب.
 - ما هو الشحن الجزئي؟ تُشحن بضاعتك مع بضائع تجار آخرين في الحاوية نفسها، وتدفع حسب حجم بضاعتك فقط.
-- كيف أحسب المتر المكعب؟ الطول × العرض × الارتفاع بالمتر لكل كرتونة، ثم اضربه بعدد الكراتين. مثال: كرتونة 60×40×30 سم = 0.072 م³، و50 كرتونة ≈ 3.6 م³. البضائع الثقيلة: كل 1000 كغ تُحسب 1 م³.
+- كيف أحسب المتر المكعب؟ الطول × العرض × الارتفاع بالمتر لكل كرتونة، ثم اضربه بعدد الكراتين. مثال: كرتونة 60×40×30 سم = 0.072 م³، و50 كرتونة ≈ 3.6 م³.
 - ليس لدي مورّد، هل تشترون لي؟ نعم، هذه خدمة مدفوعة: نبحث ونقارن وأنت تختار، ونخبرك بالأجور قبل أن نبدأ.
 - هل تشترون لي قطعة واحدة فقط؟ نعم. الشراء من الصين خدمة مدفوعة حتى لو كانت قطعة واحدة، ونخبرك بأجورها قبل أن نبدأ.
 - هل تشحنون السيارات الكهربائية؟ نعم، نشحن السيارات ومنها الكهربائية الجديدة، وقطع السيارات. أرسل لنا الموديل والسنة وهل هي جديدة أم مستعملة.
@@ -135,7 +135,7 @@ One carton or a full container, your goods or bought by us. Send us what you nee
 - 包含: 在中国收货，并提供照片和尺寸
 - 包含: 装货并运往叙利亚
 - 包含: 每票货物一个跟踪链接
-- 即使货物不足1立方米，也按1立方米计费 · 重货：1000公斤 = 1立方米 · 按收货时测量的尺寸计费。
+- 即使货物不足1立方米，也按1立方米计费 · 按收货时测量的尺寸计费。
 
 ## 我们运输的货物
 - 可以运输: 服装和面料、家居和厨房用品、配饰和礼品、玩具、配件、家具、建材和电器、包装材料、汽车和机器。
@@ -148,7 +148,7 @@ One carton or a full container, your goods or bought by us. Send us what you nee
 - 订舱要付费吗？ 不需要，订舱免费。
 - 最低要求是多少？ 一箱起运，最低按1立方米计费。
 - 什么是拼箱（LCL）？ 您的货物与其他商家的货物装在同一个集装箱里，您只按自己货物的体积付费。
-- 怎么计算立方米？ 一箱的长×宽×高（米），再乘以箱数。例如：60×40×30厘米的箱子 = 0.072立方米，50箱约3.6立方米。重货：每1000公斤按1立方米计算。
+- 怎么计算立方米？ 一箱的长×宽×高（米），再乘以箱数。例如：60×40×30厘米的箱子 = 0.072立方米，50箱约3.6立方米。
 - 我没有供应商，你们能帮我采购吗？ 可以。这是付费服务：我们寻找并比较，您来选择，开始前会告诉您费用。
 - 只买一件也可以吗？ 可以。在中国代购即使只有一件也是付费服务，开始前会告诉您费用。
 - 你们运电动汽车吗？ 是的，我们运输汽车（包括新电动汽车）和汽车配件。请告诉我们型号、年份，以及是新车还是二手车。
