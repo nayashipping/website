@@ -35,6 +35,15 @@ def variants(path):
     if base in ZH_PAGES:
         out["zh"] = "/zh" + base
     return out
+def hreflangs(path):
+    """hreflang -> path. The Saudi page /saudi/ (ar-SA) pairs with the three home pages."""
+    homes = {"ar": "/", "en": "/en/", "zh": "/zh/"}
+    if path == SA_PATH:
+        return {"ar-SA": SA_PATH, **homes}
+    vs = variants(path)
+    return {**vs, "ar-SA": SA_PATH} if path in homes.values() else vs
+
+
 ICON = (ROOT / "assets" / "icon.svg").read_text()
 e = html.escape
 
@@ -228,6 +237,64 @@ T = {
  ),
 }
 
+# Saudi page /saudi/ (owner 2026-12-22: "Saudi and formal, not Syrian at all"). Formal Saudi business Arabic, the reader
+# addressed in the respectful plural, «السلام عليكم» greetings, «المملكة». Same rules: no price, time, route, port,
+# city or customs promise; no map (the pin is in Damascus). Keys not set here come from T["ar"].
+T["sa"] = {**T["ar"], **dict(
+  html_lang="ar-SA", home="/saudi/",
+  title="نايا للشحن | الشحن والتوريد من الصين إلى السعودية",
+  desc="شحن جزئي (LCL) بالمتر المكعب وحاويات كاملة (FCL) من الصين إلى المملكة العربية السعودية، وخدمة الشراء والتوريد من الصين. تواصلوا معنا عبر واتساب.",
+  menu=[("how", "كيف نعمل"), ("services", "خدماتنا"), ("included", "ماذا يشمل"), ("faq", "الأسئلة الشائعة"), ("contact", "تواصلوا معنا")],
+  wa_btn="تواصلوا معنا عبر واتساب", wa_short="واتساب",
+  msg="السلام عليكم، أرغب في عرض سعر لشحنة من الصين إلى السعودية.",
+  msg_buy="السلام عليكم، أرغب في شراء بضاعة من الصين عن طريقكم.",
+  msg_list="السلام عليكم، أرجو إرسال قائمة الأسعار.",
+  h1="بضاعتكم من الصين إلى المملكة… بخطوات واضحة",
+  lead="من كرتون واحد إلى حاوية كاملة، سواء كانت البضاعة لدى موردكم أو نشتريها نيابةً عنكم. أرسلوا لنا طلبكم عبر واتساب، ونرسل لكم عرض السعر.",
+  free="الحجز مجاني، ولا يلزم أي دفع عند الحجز.",
+  how=["أرسلوا لنا صورة البضاعة أو رابطها، والكمية، واسم المورّد إن وُجد.", "نرسل لكم عرض سعر يوضّح كل خطوة وكل تكلفة.",
+       "تُستلم بضاعتكم في الصين، ونرسل لكم صورها وقياساتها قبل التحميل.", "تُشحن البضاعة إلى المملكة، ونرسل لكم رابطاً لتتبّع الشحنة."],
+  svc=[("الشحن الجزئي LCL بالمتر المكعب", "لا حاجة إلى تعبئة حاوية كاملة؛ تُشحن بضاعتكم مع بضائع تجار آخرين، وتدفعون حسب حجمها فقط.", ""),
+       ("الحاوية الكاملة FCL", "حاوية 20 أو 40 قدماً مخصّصة لبضاعتكم وحدكم.", ""),
+       ("الشراء والتوريد من الصين", "ليس لديكم مورّد؟ نبحث عن الموردين ونقارن عروضهم، وتختارون العرض المناسب، ثم نشتري البضاعة ونصوّرها ونشحنها إليكم. هذه خدمة مدفوعة نوضّح لكم أجورها قبل البدء، حتى لو كان الطلب قطعة واحدة.", "خدمة مدفوعة"),
+       ("السيارات والمعدّات", "نشحن السيارات، ومنها السيارات الكهربائية الجديدة، وقطع غيار السيارات والمعدّات. أرسلوا لنا الطراز وسنة الصنع وهل هي جديدة أم مستعملة، ونتحقق معكم من اشتراطات الاستيراد قبل الحجز.", "")],
+  buy_btn="اطلبوا الشراء عبر واتساب",
+  buy_steps=["أرسلوا صورة أو رابطاً والكمية", "نبحث ونقارن عروض الموردين", "تختارون العرض المناسب", "نشتري ونصوّر ونشحن"],
+  buy_note="خدمة مدفوعة، نوضّح لكم أجورها قبل البدء.",
+  yes=["الحجز مجاناً", "استلام البضاعة في الصين مع الصور والقياسات", "التحميل والشحن إلى المملكة", "رابط تتبّع لكل شحنة"],
+  no=["الجمارك والتخليص في المملكة (نقدّم لكم تقديراً مكتوباً)", "التوصيل داخل المملكة (يمكن ترتيبه عند الطلب)",
+      "نقل البضاعة من المورّد إلى مستودع الاستلام في الصين (يُرتَّب عند الطلب بسعر منفصل)"],
+  note="الحد الأدنى للاحتساب 1 متر مكعب حتى لو كانت الشحنة أصغر · يُحتسب الحجم وفق القياس عند الاستلام.",
+  list_btn="اطلبوا قائمة الأسعار عبر واتساب",
+  trust_t="لماذا تطمئنون معنا",
+  trust=["الحجز مجاني، ولا دفع عند الحجز", "صور بضاعتكم وقياساتها في الصين قبل التحميل", "عرض سعر مكتوب يوضّح كل تكلفة، وتقدير مكتوب للجمارك",
+         "رابط تتبّع لكل شحنة", "تواصل مباشر عبر واتساب في كل خطوة"],
+  ship=[("نشحن", "الملابس والأقمشة، والأدوات المنزلية وأدوات المطبخ، والإكسسوارات والهدايا، والألعاب، وقطع الغيار، والأثاث، ومواد البناء والكهرباء، ومواد التغليف، والسيارات والمعدّات."),
+        ("استفسروا أولاً", "البطاريات والأجهزة التي تحتوي على بطاريات، والسوائل ومستحضرات التجميل، والمغناطيس، والمواد الغذائية، والأدوية، والبضائع ذات العلامات التجارية."),
+        ("لا نشحن", "الأسلحة والذخائر، والمخدرات، والمتفجرات والمواد القابلة للاشتعال، والبضائع المقلّدة، وأي بضاعة ممنوعة نظاماً.")],
+  unsure="لستم متأكدين؟ أرسلوا لنا صورة البضاعة عبر واتساب.",
+  faq_t="الأسئلة الشائعة",
+  faq=[("كيف أبدأ؟", "أرسلوا لنا عبر واتساب صورة البضاعة أو رابطها والكمية، ونرسل لكم عرض السعر."),
+       ("كم تكلفة الشحن من الصين إلى السعودية؟", "تعتمد التكلفة على حجم البضاعة بالمتر المكعب ونوعها. أرسلوا لنا القياسات أو صورة البضاعة عبر واتساب، ونرسل لكم عرض سعر مكتوباً."),
+       ("هل أدفع شيئاً عند الحجز؟", "لا، الحجز مجاني."),
+       ("ما أقل كمية يمكن شحنها؟", "نشحن ابتداءً من كرتون واحد، والحد الأدنى للاحتساب 1 متر مكعب."),
+       ("ما هو الشحن الجزئي (LCL)؟", "تُشحن بضاعتكم مع بضائع تجار آخرين في الحاوية نفسها، وتدفعون حسب حجم بضاعتكم فقط."),
+       ("كيف أحسب المتر المكعب؟", "اضربوا الطول × العرض × الارتفاع بالمتر لكل كرتون، ثم اضربوا الناتج في عدد الكراتين. مثال: كرتون 60×40×30 سم = 0.072 م³، و50 كرتوناً ≈ 3.6 م³."),
+       ("ليس لدي مورّد، هل تشترون نيابةً عني؟", "نعم، وهي خدمة مدفوعة: نبحث ونقارن، وأنتم تختارون، ونوضّح لكم الأجور قبل البدء."),
+       ("هل تشترون قطعة واحدة فقط؟", "نعم. الشراء من الصين خدمة مدفوعة حتى لو كان الطلب قطعة واحدة، ونوضّح لكم أجورها قبل البدء."),
+       ("هل تشحنون السيارات الكهربائية؟", "نعم، نشحن السيارات ومنها الكهربائية الجديدة، وقطع غيار السيارات. أرسلوا لنا الطراز وسنة الصنع وحالتها، ونتحقق معكم من اشتراطات الاستيراد في المملكة قبل الحجز."),
+       ("ماذا عن الجمارك؟", "الجمارك ليست ضمن سعر الشحن. نقدّم لكم تقديراً مكتوباً، ويوضّح عرض السعر كل خطوة."),
+       ("كم تستغرق الشحنة؟", "نوضّح لكم المدة المتوقعة مع عرض السعر، لأنها تختلف حسب موعد الشحن."),
+       ("أين أرسل بضاعتي في الصين؟", "نزوّدكم بعنوان مستودع الاستلام عند الحجز."),
+       ("أين أستلم بضاعتي في المملكة؟", "نوضّح لكم التفاصيل في عرض السعر، ويمكن ترتيب التوصيل عند الطلب."),
+       ("هل تشحنون البطاريات؟", "بعض أنواعها فقط. أرسلوا لنا التفاصيل لنتأكد قبل الحجز."),
+       ("هل تفحصون البضاعة قبل الشحن؟", "نصوّر بضاعتكم ونقيسها عند استلامها في الصين، ونرسل لكم الصور قبل التحميل."),
+       ("ما المستندات المطلوبة؟", "فاتورة البضاعة وقائمة التعبئة من المورّد، وقد تحتاج بعض المنتجات إلى شهادات مطابقة. نوضّح لكم أي مستند إضافي مع عرض السعر."),
+       ("كيف أتابع شحنتي؟", "نرسل لكم رابط تتبّع لكل شحنة، ونبقى على تواصل معكم عبر واتساب.")],
+  contact_t="تواصلوا معنا", contact_lead="أسرع طريقة للتواصل: واتساب.",
+)}
+SA_PATH = "/saudi/"
+
 LEGAL = {
  "ar": {
   "terms": ("الشروط", [
@@ -404,13 +471,13 @@ GEO_JS = ('(function(){try{var n=navigator,u=n.userAgent||"";if(n.webdriver||/bo
 
 def head(t, title, desc, path, ld=None, noindex=False):
     me = "https://nayashipping.com" + path
-    vs = variants(path)
+    vs = hreflangs(path)
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://nayashipping.com{u}">' for l, u in vs.items())
-    og_alt = "".join(f'<meta property="og:locale:alternate" content="{LANGS[l][2]}">' for l in vs if l != t["lang"])
+    og_alt = "".join(f'<meta property="og:locale:alternate" content="{LANGS[l][2]}">' for l in vs if l in LANGS and l != t["lang"])
     ldj = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
            + "</script>") if ld else ""
     geo = f"<script>{GEO_JS}</script>" if path == "/" and t["lang"] == "ar" else ""
-    return f"""<!doctype html><html lang="{t['lang']}" dir="{t['dir']}"><head><meta charset="utf-8">{geo}
+    return f"""<!doctype html><html lang="{t.get('html_lang', t['lang'])}" dir="{t['dir']}"><head><meta charset="utf-8">{geo}
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{me}">
 {alts}
@@ -418,7 +485,7 @@ def head(t, title, desc, path, ld=None, noindex=False):
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#10313f">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{me}"><meta property="og:image" content="https://nayashipping.com/assets/og-{'ar' if t['lang'] == 'ar' else 'en'}.jpg">
-<meta property="og:locale" content="{LANGS[t['lang']][2]}">{og_alt}
+<meta property="og:locale" content="{'ar_SA' if t.get('html_lang') == 'ar-SA' else LANGS[t['lang']][2]}">{og_alt}
 <meta property="og:site_name" content="{e(t['rights'])}"><meta name="twitter:card" content="summary_large_image">
 {ldj}
 <style>{CSS}</style></head><body>"""
@@ -453,21 +520,21 @@ def schema(lang):
            "email": EMAIL, "sameAs": [FB, IG],
            "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+1-929-556-2034",
                             "url": f"https://wa.me/{WA}", "email": EMAIL, "availableLanguage": ["ar", "en"]},
-           "location": {"@type": "Place", "name": t["loc"], "hasMap": MAP_URL,
-                        "geo": {"@type": "GeoCoordinates", "latitude": float(GEO.split(",")[0]), "longitude": float(GEO.split(",")[1])}}}
+           **({} if lang == "sa" else {"location": {"@type": "Place", "name": t["loc"], "hasMap": MAP_URL,
+                        "geo": {"@type": "GeoCoordinates", "latitude": float(GEO.split(",")[0]), "longitude": float(GEO.split(",")[1])}}})}
     site = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Naya Shipping",
             "alternateName": "نايا للشحن", "inLanguage": ["ar", "en", "zh"], "publisher": {"@id": SITE + "/#org"}}
     page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": t["title"], "description": t["desc"],
-            "inLanguage": lang, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#org"},
+            "inLanguage": t.get("html_lang", lang), "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#org"},
             "primaryImageOfPage": SITE + "/assets/shop-full.webp"}
-    syria = {"@type": "Country", "name": {"ar": "سوريا", "en": "Syria", "zh": "叙利亚"}[lang]}
+    syria = {"@type": "Country", "name": {"ar": "سوريا", "en": "Syria", "zh": "叙利亚", "sa": "المملكة العربية السعودية"}[lang]}
     services = [{"@type": "Service", "@id": url + f"#service-{i + 1}", "name": h, "description": d, "provider": {"@id": SITE + "/#org"},
                  "areaServed": syria, "availableChannel": {"@type": "ServiceChannel", "serviceUrl": f"https://wa.me/{WA}"},
                  "serviceType": ("Freight shipping", "Freight shipping", "Sourcing", "Vehicle and machinery shipping")[i]}
                 for i, (h, d, _) in enumerate(t["svc"])]
-    faq = {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang,
+    faq = {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": t.get("html_lang", lang),
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
-    howto = {"@type": "HowTo", "@id": url + "#how", "name": t["how_t"], "inLanguage": lang,
+    howto = {"@type": "HowTo", "@id": url + "#how", "name": t["how_t"], "inLanguage": t.get("html_lang", lang),
              "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(t["how"])]}
     return {"@context": "https://schema.org", "@graph": [org, site, page, *services, faq, howto]}
 
@@ -486,9 +553,9 @@ def home(lang):
 <div class="hero"><div class="wrap"><div><h1>{e(t['h1'])}</h1><p class="lead">{e(t['lead'])}</p>
 <a class="btn gold" href="{wa(t['msg'])}">{WA_ICON}{e(t['wa_btn'])}</a><p class="free">{e(t['free'])}</p></div>
 <img src="/assets/shop-full.webp" width="640" height="750" alt="{e(t['alt_shop'])}" fetchpriority="high"></div></div>
-<section id="location" class="alt loc"><div class="wrap"><h2>{e(t['loc_t'])}</h2><p>{e(t['loc'])}</p>
+{"" if lang == "sa" else f'''<section id="location" class="alt loc"><div class="wrap"><h2>{e(t['loc_t'])}</h2><p>{e(t['loc'])}</p>
 <iframe src="https://maps.google.com/maps?q={GEO}&amp;z=16&amp;hl={t['hl']}&amp;output=embed" title="{e(t['loc_t'])}: {e(t['loc'])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">{e(t['dir_btn'])}</a></div></section>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">{e(t['dir_btn'])}</a></div></section>'''}
 <section id="how"><div class="wrap"><h2>{e(t['how_t'])}</h2><ol class="steps" style="list-style:none;padding:0;margin:0">{steps}</ol></div></section>
 <section id="services" class="alt"><div class="wrap"><h2>{e(t['svc_t'])}</h2><div class="cards">{cards}</div>
 <div class="split"><img src="/assets/together.webp" width="640" height="750" alt="{e(t['alt_buy'])}" loading="lazy">
@@ -589,6 +656,7 @@ if __name__ == "__main__":
     write("index.html", home("ar"))
     write("en/index.html", home("en"))
     write("zh/index.html", home("zh"))
+    write("saudi/index.html", home("sa"))
     for lang, pre in (("ar", ""), ("en", "en/"), ("zh", "zh/")):
         for kind in ("terms", "privacy"):
             write(f"{pre}{kind}/index.html", legal(lang, kind))
@@ -609,11 +677,11 @@ if __name__ == "__main__":
     write("404.html", head(t, "نايا للشحن", t["desc"], "/404.html", noindex=True) + header(t, anchors=False) +
           f'<main class="legal" style="text-align:center"><h1>الصفحة غير موجودة · Page not found</h1><p style="margin:18px 0"><a href="/">نايا للشحن</a> · <a href="/en/">Naya Shipping</a> · <a href="/zh/">中文</a></p>'
           f'<a class="btn" href="{wa(t["msg"])}">{WA_ICON}{e(t["wa_btn"])}</a></main>' + footer(t))
-    urls = ["/", "/en/", "/zh/", "/terms/", "/privacy/", "/en/terms/", "/en/privacy/", "/zh/terms/", "/zh/privacy/"] + (["/articles/", "/en/articles/"] if ARTICLES else [])
+    urls = ["/", "/en/", "/zh/", SA_PATH, "/terms/", "/privacy/", "/en/terms/", "/en/privacy/", "/zh/terms/", "/zh/privacy/"] + (["/articles/", "/en/articles/"] if ARTICLES else [])
     for a in ARTICLES:
         urls += [f"/articles/{a['slug']}/", f"/en/articles/{a['slug']}/"]
     def alts(u):
-        vs = variants(u)
+        vs = hreflangs(u)
         return ("".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{x}"/>' for l, x in vs.items()) +
                 f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{vs["ar"]}"/>')
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
