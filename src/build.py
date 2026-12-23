@@ -457,6 +457,7 @@ def brand(t):
 # the site. Country comes from the device time zone (no IP lookup, no cookies, no storage); everywhere
 # else it is English, whatever the browser language (owner 2026-12-21: "I open it in Turkey, it should default to English").
 # Search and preview bots are never redirected, so "/" stays indexed in Arabic.
+# Saudi Arabia (time zone Asia/Riyadh) goes to the Saudi page /saudi/ (owner 2026-12-23).
 AR_TZ = ("Asia/Damascus Asia/Beirut Asia/Amman Asia/Baghdad Asia/Kuwait Asia/Riyadh Asia/Bahrain Asia/Qatar Asia/Dubai "
          "Asia/Muscat Asia/Aden Asia/Gaza Asia/Hebron Africa/Cairo Africa/Tripoli Africa/Tunis Africa/Algiers "
          "Africa/Casablanca Africa/El_Aaiun Africa/Khartoum Africa/Nouakchott Africa/Djibouti Africa/Mogadishu Indian/Comoro")
@@ -465,7 +466,7 @@ GEO_JS = ('(function(){try{var n=navigator,u=n.userAgent||"";if(n.webdriver||/bo
           'var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;'
           'var z=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");'
           f'var A="{AR_TZ}".split(" "),C="{ZH_TZ}".split(" "),g;'
-          'if(A.indexOf(z)>-1)return;g=C.indexOf(z)>-1?"/zh/":"/en/";'
+          'if(z=="Asia/Riyadh")g="/saudi/";else{if(A.indexOf(z)>-1)return;g=C.indexOf(z)>-1?"/zh/":"/en/"}'
           'location.replace(g+location.search+location.hash)}catch(e){}})();')
 
 
