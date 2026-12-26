@@ -13,8 +13,8 @@ from urllib.parse import quote
 import os
 ROOT = pathlib.Path(os.environ.get("NAYA_SITE_DIR") or pathlib.Path(__file__).resolve().parents[1] / "site")
 ARTICLES_ON = os.environ.get("NAYA_ARTICLES", "1") == "1"   # articles approved by the owner 2026-12-20; NAYA_ARTICLES=0 hides them
-WA = "19295562034"
-WA_SHOW = "+1 929 556 2034"
+WA = "963959392985"
+WA_SHOW = "+963 959 392 985"
 EMAIL = "info@nayashipping.com"
 FB, IG = "https://www.facebook.com/nayashipping", "https://www.instagram.com/nayashipping"
 UPDATED = {"ar": "21 ديسمبر 2026", "en": "21 December 2026", "zh": "2026年12月21日"}   # weight rule removed
@@ -519,7 +519,7 @@ def schema(lang):
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Naya Shipping", "alternateName": "نايا للشحن",
            "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "image": SITE + f"/assets/og-{'ar' if lang == 'ar' else 'en'}.jpg",
            "email": EMAIL, "sameAs": [FB, IG],
-           "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+1-929-556-2034",
+           "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+963-959-392-985",
                             "url": f"https://wa.me/{WA}", "email": EMAIL, "availableLanguage": ["ar", "en"]},
            **({} if lang == "sa" else {"location": {"@type": "Place", "name": t["loc"], "hasMap": MAP_URL,
                         "geo": {"@type": "GeoCoordinates", "latitude": float(GEO.split(",")[0]), "longitude": float(GEO.split(",")[1])}}})}
